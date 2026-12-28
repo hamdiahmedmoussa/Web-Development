@@ -158,7 +158,6 @@ export const projets: Projet[] = [
  */
 export interface DetailProjet {
   barre: boolean;
-  dossier: string;
   chiffre: { valeur: string; libelle: string };
   fonctionnalites: { titre: string; detail: string }[];
   stack: string[];
@@ -168,7 +167,6 @@ export interface DetailProjet {
 export const details: Record<string, DetailProjet> = {
   hanscake: {
     barre: false,
-    dossier: "hanscake",
     chiffre: { valeur: "2", libelle: "boutiques à Djibouti, rue de Rome et Cité Saoudi" },
     fonctionnalites: [
       { titre: "Arc 3D des gâteaux", detail: "Leurs vrais gâteaux, en cartes qui tournent au défilement." },
@@ -181,7 +179,6 @@ export const details: Record<string, DetailProjet> = {
   },
   "salon-loubane": {
     barre: true,
-    dossier: "salon-loubane",
     chiffre: { valeur: "15", libelle: "tests automatiques sur la demande de rendez-vous et les horaires" },
     fonctionnalites: [
       { titre: "Motif de henné", detail: "Le seul moment animé : un motif qui se dessine à l'ouverture." },
@@ -194,7 +191,6 @@ export const details: Record<string, DetailProjet> = {
   },
   "allo-pizza": {
     barre: true,
-    dossier: "allo-pizza",
     chiffre: { valeur: "16", libelle: "tests automatiques sur le panier, le message et les horaires" },
     fonctionnalites: [
       { titre: "Panier", detail: "Quantités, total animé, photo qui rejoint le panier à l'ajout." },
@@ -207,7 +203,6 @@ export const details: Record<string, DetailProjet> = {
   },
   "la-ligne": {
     barre: true,
-    dossier: "la-ligne",
     chiffre: { valeur: "17", libelle: "tests automatiques, dont les créneaux du vendredi après-midi" },
     fonctionnalites: [
       { titre: "Prestations", detail: "Une ou plusieurs, avec le total et la durée en direct." },
@@ -220,7 +215,6 @@ export const details: Record<string, DetailProjet> = {
   },
   "maison-corail": {
     barre: true,
-    dossier: "maison-corail",
     chiffre: { valeur: "7", libelle: "tests automatiques sur le prix du séjour et la saison" },
     fonctionnalites: [
       { titre: "Calcul du séjour", detail: "Chambre, nuits, voyageurs et excursion : le prix change en direct." },
@@ -405,7 +399,6 @@ export const ui = {
     fonctionnalites: "Fonctionnalités",
     stack: "Stack technique",
     verifie: "Ce qui est vérifié",
-    code: "Code source",
     demo: "Démo",
     natureConcept: "Projet concept",
     natureVrai: "Vrai commerce",
@@ -416,8 +409,6 @@ export const ui = {
     themeClair: "Thème clair",
     themeSombre: "Thème sombre",
     changerTheme: "Changer de thème",
-    codePublic: "Le code est public, dans ce dossier de mon dépôt GitHub :",
-    voirCode: "Voir le code sur GitHub",
     ouvrirSite: "Ouvrir le site en ligne",
     sectionsAria: "Sections du projet",
     navAria: (nom: string) => `Navigation du projet ${nom}`,

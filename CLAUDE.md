@@ -70,6 +70,7 @@ Prospection : Han'sCake n'a pas acheté, mais **a accepté que Hamdi montre le s
 - Montée de la main (demande de Hamdi, 28/12/2026) : elle vient du BAS (le groupe est retourné : y positif = plus bas) ; 11 faisceaux sortent du bout de l'index, en éventail vers le HAUT seulement (`main/Faisceaux.tsx`, un seul plan).
 - Curseur (demande de Hamdi, 28/12/2026) : flèche en or (`public/fleche*.png`, variables `--fleche` et `--fleche-lien` dans base.css), à la place de l'ancien viseur rond.
 - Luminosité : Hamdi la veut comme elle est, ne pas y toucher.
+- Aucun lien vers ce dépôt sur le portfolio (demande de Hamdi, 28/12/2026 : le dépôt va devenir privé). Seul le lien vers son profil GitHub reste, en bas de page.
 - Logo : plus de « H. ». Quand on quitte l'accueil, les particules de HAMDI volent en haut à gauche et forment le logo (uLogo dans MotEnParticules.tsx) ; une fois posé, LogoParticules.tsx (canvas 2D dans l'en-tête) prend le relais au premier plan, avec un fondu sombre en haut de l'écran.
 - Bilingue FR / EN : textes FR dans `src/data.ts`, EN dans `src/data.en.ts` (mêmes noms, mêmes formes ; prix, liens, images repris de data.ts). Petits textes d'interface dans `ui`. Contexte `src/langue.tsx` (useContenu), bouton en haut à droite. Langue du navigateur au départ ; en anglais, prix en dollars par défaut. Changer un texte = changer les deux fichiers.
 - Accueil : pas de ville dans le sous-titre (Hamdi vise aussi Upwork et Fiverr), deux lignes.

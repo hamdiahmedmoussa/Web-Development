@@ -10,7 +10,6 @@ import { useContenu } from "../langue";
 import { srcSet } from "../lib-images";
 import { BarreIncurvee, FormeBarre, type Element } from "./BarreIncurvee";
 
-const DEPOT = "https://github.com/hamdiahmedmoussa/web-development/tree/claude/bonsoir-dfiqdz";
 
 export function PageProjet() {
   const { details, projets, ui } = useContenu();
@@ -32,7 +31,6 @@ export function PageProjet() {
             },
             { id: "stack", libelle: t.stack, icone: "stack" },
             { id: "resultats", libelle: t.verifie, icone: "resultats" },
-            { id: "code", libelle: t.code, icone: "code" },
             // « Démo » seulement si le site est en ligne : pas de phrase d'excuse à la place.
             ...(projet?.lien ? [{ id: "demo", libelle: t.demo, icone: "demo" } as Element] : []),
           ]
@@ -131,12 +129,6 @@ export function PageProjet() {
           <h2>{t.verifie}</h2>
           <p className="grand-chiffre"><b>{detail.chiffre.valeur}</b> {detail.chiffre.libelle}</p>
           <ul className="verifie">{detail.verifie.map((v) => <li key={v}>{v}</li>)}</ul>
-        </section>
-
-        <section id="code" data-section>
-          <h2>{t.code}</h2>
-          <p>{t.codePublic} <code>{detail.dossier}/</code></p>
-          <a className="bouton-or" href={`${DEPOT}/${detail.dossier}`} target="_blank" rel="noopener noreferrer">{t.voirCode}</a>
         </section>
 
         {projet.lien && (
