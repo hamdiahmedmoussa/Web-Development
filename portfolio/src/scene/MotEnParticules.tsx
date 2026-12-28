@@ -101,11 +101,6 @@ const fragmentShader = /* glsl */ `
     vec3 couleur = mix(or, ambre, step(0.55, vHasard));
     couleur = mix(couleur, creme, step(0.85, vHasard));
     gl_FragColor = vec4(couleur * (0.75 + vEclat * 0.35), doux * vEclat * 0.6 * uVisible * (1.0 - uRelais * smoothstep(0.95, 1.0, vLogo)));
-    // Même éclat avec ou sans effets de lumière : sans ces deux lignes, l'image s'assombrit d'un coup
-    // quand la surveillance (Surveillance.tsx) coupe les effets sur un appareil lent.
-    float alpha = clamp(gl_FragColor.a, 0.0, 1.0);
-    gl_FragColor.a = mix(alpha, linearToOutputTexel(vec4(vec3(alpha), 1.0)).r, 0.4); // 0,4 : le nom reste doré, pas blanc
-    #include <colorspace_fragment>
   }
 `;
 

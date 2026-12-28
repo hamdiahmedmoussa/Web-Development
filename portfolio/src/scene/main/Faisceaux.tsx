@@ -1,8 +1,8 @@
 /*
   LES FAISCEAUX DE LUMIÈRE DE L'ACCUEIL
-  Ils sortent du bout de l'index et partent dans TOUTES les directions pendant que la main monte.
-  Un seul grand plan face à la caméra : c'est le shader qui dessine les 20 faisceaux d'un coup
-  (bien moins coûteux que 20 plans transparents les uns sur les autres).
+  Ils sortent du bout de l'index et s'ouvrent en éventail vers le HAUT pendant que la main monte.
+  Un seul plan face à la caméra : c'est le shader qui dessine les 11 faisceaux d'un coup
+  (bien moins coûteux que 11 plans transparents les uns sur les autres).
   Ils jaillissent pendant la montée, se calment pour laisser le texte lisible,
   et s'éteignent quand la main part compter (ils cacheraient les cartes).
   « Animations réduites » : ils sont là tout de suite, calmes et immobiles.
@@ -46,18 +46,21 @@ const fragmentEclat = /* glsl */ `
   uniform float uOuverture;
   uniform float uForce;
   varying vec2 vUv;
-  const float NOMBRE = 20.0;
+  const float NOMBRE = 11.0;
+  const float OUVERTURE = 1.2; // l'éventail va de -1,2 à +1,2 radian (environ 70° de chaque côté de la verticale)
 
   float hasard(float n) { return fract(sin(n * 91.345) * 47453.5453); }
 
   void main() {
-    vec2 p = (vUv - 0.5) * 2.0;
+    // Le bas du plan est au bout du doigt : x va de -1 à 1, y de 0 à 1.
+    vec2 p = vec2((vUv.x - 0.5) * 2.0, vUv.y);
     float r = length(p);
-    if (r > 1.0) discard;
+    float angle = atan(p.x, p.y) + sin(uTemps * 0.25) * 0.03; // 0 = tout droit vers le haut
+    if (r > 1.0 || abs(angle) >= OUVERTURE) discard;
 
-    // Le cercle est coupé en 20 parts : un faisceau par part, chacun avec sa largeur et sa longueur.
-    float part = (atan(p.y, p.x) / 6.2831853 + 0.5 + uTemps * 0.006) * NOMBRE;
-    float n = mod(floor(part), NOMBRE);
+    // L'éventail est coupé en 11 parts : un faisceau par part, chacun avec sa largeur et sa longueur.
+    float part = (angle / OUVERTURE * 0.5 + 0.5) * NOMBRE;
+    float n = floor(part);
     float h1 = hasard(n + 1.0);
     float h2 = hasard(n + 31.0);
     float h3 = hasard(n + 67.0);
@@ -73,17 +76,19 @@ const fragmentEclat = /* glsl */ `
     vec3 couleur = mix(vec3(1.0, 0.62, 0.24), vec3(1.0, 0.82, 0.45), h2);
     couleur = mix(couleur, vec3(1.0, 0.88, 0.6), step(0.8, h3));
     gl_FragColor = vec4(couleur * a, a);
-    // Même éclat avec ou sans effets de lumière : sans cette ligne, l'image s'assombrit d'un coup
-    // quand la surveillance (Surveillance.tsx) coupe les effets sur un appareil lent.
-    #include <colorspace_fragment>
   }
 `;
 
-const DIAMETRE = 34;
+const LONGUEUR = 17;
 
-/** La couronne de faisceaux, à placer dans le groupe qui suit le bout de l'index. */
+/** L'éventail de faisceaux, à placer dans le groupe qui suit le bout de l'index. */
 export function Eclat() {
   const plan = useRef<THREE.Mesh>(null);
+  const geometrie = useMemo(() => {
+    const g = new THREE.PlaneGeometry(LONGUEUR * 2, LONGUEUR);
+    g.translate(0, LONGUEUR / 2, 0); // le bas du plan au point d'origine : le bout du doigt
+    return g;
+  }, []);
   const materiau = useMemo(
     () =>
       new THREE.ShaderMaterial({
@@ -107,9 +112,5 @@ export function Eclat() {
     materiau.uniforms.uForce.value = force * 1.1;
   });
 
-  return (
-    <mesh ref={plan} material={materiau}>
-      <planeGeometry args={[DIAMETRE, DIAMETRE]} />
-    </mesh>
-  );
+  return <mesh ref={plan} geometry={geometrie} material={materiau} />;
 }

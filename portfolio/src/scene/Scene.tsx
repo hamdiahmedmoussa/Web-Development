@@ -33,8 +33,7 @@ export function Scene({ surPret }: { surPret?: () => void }) {
         dpr={[1, qualite.dpr]}
         gl={{ antialias: false, powerPreference: "high-performance" }}
       >
-        {/* Sans halo, le ciel serait plus noir : un fond un peu plus clair garde la même ambiance. */}
-        <color attach="background" args={[q.effets === "aucun" ? "#14110d" : "#080706"]} />
+        <color attach="background" args={["#080706"]} />
         <Camera />
         <ChampDePoints nombre={3500} part={q.etoiles} placer={placerEtoile} taille={420} couleur="#ece8df" opacite={0.9} />
         <ChampDePoints

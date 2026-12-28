@@ -22,7 +22,5 @@ export const appareil = {
   webgl: peutAfficherLa3D(),
   leger: petitEcran || petitProcesseur,
   mouvementReduit: window.matchMedia("(prefers-reduced-motion: reduce)").matches,
-  /** Souris précise : on affiche le viseur. Pas sur un écran tactile. */
-  pointeurFin: window.matchMedia("(pointer: fine)").matches,
 };
 

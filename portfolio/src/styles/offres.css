@@ -42,7 +42,7 @@
   font-variant-numeric: tabular-nums;
   font-size: 13px;
   color: var(--texte-doux);
-  cursor: pointer;
+  cursor: var(--fleche-lien);
   transition: color 0.3s var(--doux);
 }
 .devise__choix[aria-checked="true"] {

@@ -137,7 +137,7 @@
   font: inherit;
   font-size: 13px;
   color: var(--texte-doux);
-  cursor: pointer;
+  cursor: var(--fleche-lien);
   transition: color 0.4s var(--doux);
 }
 .vitrine__liste button:hover,

@@ -24,6 +24,30 @@
   /* Courbe « expo.out » : démarre vite, termine très doucement. */
   --doux: cubic-bezier(0.16, 1, 0.3, 1);
   --progression: 0;
+
+  /* Écran tactile : pas de flèche, les curseurs du navigateur. */
+  --fleche: auto;
+  --fleche-lien: pointer;
+}
+
+/*
+  LA FLÈCHE EN OR (souris seulement)
+  C'est le vrai curseur du navigateur, avec notre image : aucun retard, et la pointe est exactement
+  là où l'on clique (« 4 3 » = la place de la pointe dans l'image de 32 pixels).
+  Sur les liens et les boutons, la même flèche, plus claire. Image double pour les écrans très nets.
+*/
+@media (pointer: fine) {
+  :root {
+    --fleche: image-set(url("/fleche.png") 1x, url("/fleche@2x.png") 2x) 4 3, auto;
+    --fleche-lien: image-set(url("/fleche-lien.png") 1x, url("/fleche-lien@2x.png") 2x) 4 3, pointer;
+  }
+}
+
+html {
+  cursor: var(--fleche);
+}
+a[href] {
+  cursor: var(--fleche-lien);
 }
 
 @media (min-width: 760px) {
@@ -126,7 +150,7 @@ a {
   font-size: 12px;
   font-weight: 700;
   color: var(--texte-doux);
-  cursor: pointer;
+  cursor: var(--fleche-lien);
   transition: color 0.3s var(--doux);
 }
 .langue__choix[aria-checked="true"] {

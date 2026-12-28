@@ -5,7 +5,7 @@
     devant la caméra (à gauche de l'écran), puis compte sur ses doigts pendant le défilement.
     Quand la section s'en va, la main descend hors de l'écran.
   - Environnement : des panneaux de lumière chaude (drei <Lightformer>) pour les reflets de l'or.
-  - Des faisceaux dorés sortent du bout de l'index à l'accueil, dans toutes les directions (voir Faisceaux.tsx) ; une lueur reste au bout du doigt.
+  - Des faisceaux dorés sortent du bout de l'index à l'accueil, en éventail vers le haut (voir Faisceaux.tsx) ; une lueur reste au bout du doigt.
 */
 import { Environment, Lightformer } from "@react-three/drei";
 import { useFrame } from "@react-three/fiber";

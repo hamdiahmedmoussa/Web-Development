@@ -65,10 +65,6 @@ const fragmentShader = /* glsl */ `
     float bord = 1.0 - smoothstep(55.0, 130.0, distance);
 
     gl_FragColor = vec4(couleur, densite * uOpacite * bord);
-    // Même éclat avec ou sans effets de lumière : sans ces deux lignes, l'image s'assombrit d'un coup
-    // quand la surveillance (Surveillance.tsx) coupe les effets sur un appareil lent.
-    gl_FragColor.a = linearToOutputTexel(vec4(vec3(clamp(gl_FragColor.a, 0.0, 1.0)), 1.0)).r;
-    #include <colorspace_fragment>
   }
 `;
 
