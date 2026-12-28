@@ -69,7 +69,7 @@ Prospection : Han'sCake n'a pas acheté, mais **a accepté que Hamdi montre le s
 - Main en or (`src/scene/main/`, modèle WebXR MIT, squelette « à plat » → cinématique faite à la main) : monte des nuages, index levé, rayons au bout du doigt.
 - Montée de la main (demande de Hamdi, 28/12/2026) : elle vient du BAS (le groupe est retourné : y positif = plus bas). Les 5 rayons d'origine, mêmes couleurs, sortent du doigt APRÈS que la main est sortie (`Rayon` dans `main/MainDoree.tsx`).
 - Curseur (demande de Hamdi, 28/12/2026) : celui de l'ordinateur, rien de dessiné par le site. L'ancien viseur rond est supprimé.
-- Luminosité : Hamdi la veut comme elle est, ne pas y toucher.
+- Lumière (demande de Hamdi, 28/12/2026, d'après sa capture) : après « PORTFOLIO », le fond devient presque noir et le reste, sur TOUS les appareils (`scene/nuit.ts`). Le rendu final = celui du niveau de qualité « bas ». Ne pas l'éclaircir.
 - Aucun lien vers ce dépôt sur le portfolio (demande de Hamdi, 28/12/2026 : le dépôt va devenir privé). Seul le lien vers son profil GitHub reste, en bas de page.
 - Logo : plus de « H. ». Quand on quitte l'accueil, les particules de HAMDI volent en haut à gauche et forment le logo (uLogo dans MotEnParticules.tsx) ; une fois posé, LogoParticules.tsx (canvas 2D dans l'en-tête) prend le relais au premier plan, avec un fondu sombre en haut de l'écran.
 - Bilingue FR / EN : textes FR dans `src/data.ts`, EN dans `src/data.en.ts` (mêmes noms, mêmes formes ; prix, liens, images repris de data.ts). Petits textes d'interface dans `ui`. Contexte `src/langue.tsx` (useContenu), bouton en haut à droite. Langue du navigateur au départ ; en anglais, prix en dollars par défaut. Changer un texte = changer les deux fichiers.

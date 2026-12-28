@@ -13,12 +13,13 @@ import { useFrame, useThree } from "@react-three/fiber";
 import { useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 import { appareil } from "../appareil";
-import { useQualite } from "../qualite";
+import { REGLAGES, useQualite } from "../qualite";
 import { intro } from "../data";
 import { defilement } from "../defilement";
 import { relaisLogo } from "../interface/LogoParticules";
 import { pointsDuMot } from "./echantillonner";
 import { horloge, lisse } from "./horloge";
+import { nuit, useNuitFinie } from "./nuit";
 import { TEMPS } from "./temps";
 
 const vertexShader = /* glsl */ `
@@ -29,6 +30,8 @@ const vertexShader = /* glsl */ `
   uniform float uPixel;
   uniform float uCalme;
   uniform float uEchelle;
+  uniform float uNuit;
+  uniform float uReste; // les particules d'indice plus petit restent la nuit, les autres s'éteignent
   // Le logo : uLogo va de 0 (nom à l'accueil) à 1 (nom en petit, en haut à gauche).
   uniform float uLogo;
   uniform mat4 uLogoMatrice;
@@ -40,6 +43,7 @@ const vertexShader = /* glsl */ `
   attribute float aHasard;
   varying float vHasard;
   varying float vEclat;
+  varying float vReste;
 
   // Progression propre à chaque particule : elle démarre avec un retard (0 à 0,45).
   float etape(float t, float h) {
@@ -79,6 +83,7 @@ const vertexShader = /* glsl */ `
     gl_PointSize = uTaille * mix(uEchelle, uLogoTaille, l) * uPixel * (0.55 + aHasard * 0.9) / -mv.z;
 
     vHasard = aHasard;
+    vReste = float(gl_VertexID) < uReste ? 1.0 : 1.0 - uNuit;
     vEclat = 0.65 + 0.35 * sin(uTemps * 2.2 + aHasard * 60.0);
   }
 `;
@@ -89,6 +94,7 @@ const fragmentShader = /* glsl */ `
   varying float vHasard;
   varying float vLogo;
   varying float vEclat;
+  varying float vReste;
 
   void main() {
     float d = length(gl_PointCoord - 0.5);
@@ -100,10 +106,13 @@ const fragmentShader = /* glsl */ `
     vec3 creme = vec3(1.0, 0.91, 0.64);
     vec3 couleur = mix(or, ambre, step(0.55, vHasard));
     couleur = mix(couleur, creme, step(0.85, vHasard));
-    gl_FragColor = vec4(couleur * (0.75 + vEclat * 0.35), doux * vEclat * 0.6 * uVisible * (1.0 - uRelais * smoothstep(0.95, 1.0, vLogo)));
+    gl_FragColor = vec4(couleur * (0.75 + vEclat * 0.35), doux * vEclat * 0.6 * vReste * uVisible * (1.0 - uRelais * smoothstep(0.95, 1.0, vLogo)));
   }
 `;
 
+
+/** Moins de particules = un peu plus grosses, pour que le nom reste plein. */
+const tailleParticule = (part: number) => 0.045 * (1 + (1 - part) * 0.9);
 
 const logoPos = new THREE.Vector3();
 const logoEchelle = new THREE.Vector3();
@@ -157,11 +166,11 @@ export function MotEnParticules() {
   }, [formes, nombre]);
 
   // Les points du mot sont tirés au hasard : les N premiers couvrent tout le mot.
-  // Moins de particules = un peu plus grosses, pour que le nom reste plein.
+  // Une fois la nuit tombée, on garde celles du niveau « bas » : de grosses paillettes bien nettes.
+  const part = useNuitFinie() ? REGLAGES[0].particules : q.particules;
   useEffect(() => {
-    geometrie?.setDrawRange(0, Math.round(nombre * q.particules));
-    if (materiau.current) materiau.current.uniforms.uTaille.value = 0.045 * (1 + (1 - q.particules) * 0.9);
-  }, [geometrie, q.particules]);
+    geometrie?.setDrawRange(0, Math.round(nombre * part));
+  }, [geometrie, part]);
 
   const uniforms = useMemo(
     () => ({
@@ -172,6 +181,8 @@ export function MotEnParticules() {
       uPixel: { value: Math.min(window.devicePixelRatio, 1.5) * 1000 },
       uCalme: { value: appareil.mouvementReduit ? 0 : 1 },
       uEchelle: { value: 1 },
+      uNuit: { value: 0 },
+      uReste: { value: Math.round(nombre * REGLAGES[0].particules) },
       /** Pour cacher le mot si besoin (1 = visible). */
       uVisible: { value: 1 },
       uLogo: { value: 0 },
@@ -187,6 +198,9 @@ export function MotEnParticules() {
   useFrame((etat) => {
     const m = materiau.current;
     if (!m) return;
+    const n = nuit();
+    m.uniforms.uNuit.value = n;
+    m.uniforms.uTaille.value = THREE.MathUtils.lerp(tailleParticule(part), tailleParticule(REGLAGES[0].particules), n);
     if (!appareil.mouvementReduit) {
       const t = horloge.depuisDebut();
       m.uniforms.uTemps.value = etat.clock.elapsedTime;
