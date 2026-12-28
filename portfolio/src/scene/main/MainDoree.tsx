@@ -1,19 +1,20 @@
 /*
   LA MAIN DANS LA SCÈNE : placement, lumières et rayons
-  - À l'accueil, la main est posée dans le décor, à droite du nom, et monte des nuages.
+  - À l'accueil, la main est posée dans le décor, à droite du nom, et monte du bas de l'écran.
   - Quand la section « boîte à outils » arrive, elle quitte le décor et vient se placer
     devant la caméra (à gauche de l'écran), puis compte sur ses doigts pendant le défilement.
     Quand la section s'en va, la main descend hors de l'écran.
   - Environnement : des panneaux de lumière chaude (drei <Lightformer>) pour les reflets de l'or.
-  - Des faisceaux dorés sortent du bout de l'index à l'accueil, en éventail vers le haut (voir Faisceaux.tsx) ; une lueur reste au bout du doigt.
+  - Des rayons dorés partent du bout de l'index à l'accueil (5 plans légers), une fois la main sortie ; une lueur reste au bout du doigt.
 */
 import { Environment, Lightformer } from "@react-three/drei";
 import { useFrame } from "@react-three/fiber";
 import { Suspense, useMemo, useRef } from "react";
 import * as THREE from "three";
+import { appareil } from "../../appareil";
 import { defilement } from "../../defilement";
-import { lisse } from "../horloge";
-import { Eclat, presenceCompte } from "./Faisceaux";
+import { horloge, lisse } from "../horloge";
+import { MONTEE_MAIN } from "../temps";
 import { Main, bout } from "./Main";
 
 /** Position, taille et orientation de la main (à ajuster ici). */
@@ -59,7 +60,56 @@ function orientation(paume: [number, number, number], doigts: [number, number, n
   return new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, y, z));
 }
 
-/** Tout ce qui suit le bout de l'index : la lueur et l'éclat de faisceaux. */
+/** Combien la main a quitté le décor pour la section « boîte à outils » (0 = accueil, 1 = devant la caméra). */
+function presenceCompte() {
+  return lisse(defilement.competences.entree);
+}
+
+const sommet = `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`;
+/* Le faisceau est fin au bout du doigt et s'élargit en montant ; il s'éteint doucement vers le haut. */
+const fragment = `uniform vec3 uCouleur; uniform float uForce; varying vec2 vUv;
+  void main(){
+    float largeur = mix(0.06, 1.0, vUv.y);
+    float bord = clamp(1.0 - abs(vUv.x - 0.5) * 2.0 / largeur, 0.0, 1.0);
+    float a = pow(bord, 1.8) * pow(1.0 - vUv.y, 1.3) * uForce;
+    gl_FragColor = vec4(uCouleur * a, a);
+  }`;
+
+/** Un faisceau : un plan long, fixé par sa base au bout du doigt, en mélange additif (la lumière s'ajoute). */
+function Rayon({ angle, longueur, largeur, couleur, phase }: { angle: number; longueur: number; largeur: number; couleur: string; phase: number }) {
+  const { geometrie, materiau } = useMemo(() => {
+    const g = new THREE.PlaneGeometry(largeur, longueur);
+    g.translate(0, longueur / 2, 0); // la base du plan au point d'origine (le bout du doigt)
+    const m = new THREE.ShaderMaterial({
+      transparent: true,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+      side: THREE.DoubleSide,
+      uniforms: { uCouleur: { value: new THREE.Color(couleur) }, uForce: { value: 0 } },
+      vertexShader: sommet,
+      fragmentShader: fragment,
+    });
+    return { geometrie: g, materiau: m };
+  }, [longueur, largeur, couleur]);
+
+  const plan = useRef<THREE.Mesh>(null);
+  useFrame((etat) => {
+    // La main sort d'abord du bas ; les rayons sortent ensuite du doigt, en s'allongeant.
+    const finMontee = MONTEE_MAIN.debut + MONTEE_MAIN.duree;
+    const apparition = appareil.mouvementReduit ? 1 : lisse((horloge.depuisDebut() - finMontee) / 1.5);
+    if (plan.current) {
+      plan.current.visible = apparition > 0;
+      plan.current.scale.y = Math.max(apparition, 0.001);
+    }
+    // Les rayons s'éteignent quand la main part compter (ils cacheraient le texte).
+    const force = apparition * (1 - presenceCompte());
+    materiau.uniforms.uForce.value = force * (0.55 + Math.sin(etat.clock.elapsedTime * 0.6 + phase) * 0.12);
+  });
+
+  return <mesh ref={plan} geometry={geometrie} material={materiau} rotation-z={angle} />;
+}
+
+/** Tout ce qui suit le bout de l'index : la lueur et les rayons. */
 function AuBoutDuDoigt() {
   const groupe = useRef<THREE.Group>(null);
   useFrame(() => {
@@ -73,7 +123,12 @@ function AuBoutDuDoigt() {
         <meshBasicMaterial color="#fff6dd" toneMapped={false} />
       </mesh>
       <pointLight intensity={8} distance={6} color="#ffd38a" />
-      <Eclat />
+      {/* 5 plans transparents : peu coûteux, gardés aussi sur les petits appareils. */}
+      <Rayon angle={0.05} longueur={16} largeur={3.2} couleur="#ffcf6b" phase={0} />
+      <Rayon angle={0.45} longueur={13} largeur={2.4} couleur="#ff9d3d" phase={1.3} />
+      <Rayon angle={-0.38} longueur={14} largeur={2.6} couleur="#fff1c9" phase={2.1} />
+      <Rayon angle={0.85} longueur={10} largeur={1.8} couleur="#ffb347" phase={3.4} />
+      <Rayon angle={-0.8} longueur={11} largeur={2} couleur="#ffd38a" phase={4.2} />
     </group>
   );
 }

@@ -40,7 +40,7 @@ npm run build
 
 ## Avancement
 
-- [x] Étape 1 : scène (étoiles, brume, poussière), défilement fluide, menu, barre de progression, viseur
+- [x] Étape 1 : scène (étoiles, brume, poussière), défilement fluide, menu, barre de progression
 - [x] Étape 2 : intro « PORTFOLIO » → « HAMDI » en particules
 - [ ] Étape 3 : accueil (photo dans la fumée) et portail du manifeste
 - [x] Étape 4 : projets (panneaux de verre sous projecteur) : Han'sCake, Salon Loubane, Allo Pizza, La Ligne, Maison Corail.

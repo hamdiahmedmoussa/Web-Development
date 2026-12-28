@@ -67,8 +67,8 @@ Prospection : Han'sCake n'a pas acheté, mais **a accepté que Hamdi montre le s
 - Scène 3D (Three.js via @react-three/fiber) : étoiles, mer de nuages, poussière, caméra pilotée par le défilement (Lenis).
 - Intro : « PORTFOLIO » en particules dorées → « HAMDI ». Noir chaud + or vif (dégradé or → ambre) ; une seule police, Manrope (titres 800, petites indications 600). Plus de police mono (zéro barré, capitales espacées = « fait par IA » selon Hamdi), plus de numéros « (07) » ni de mot en or dans les titres : titres = phrases.
 - Main en or (`src/scene/main/`, modèle WebXR MIT, squelette « à plat » → cinématique faite à la main) : monte des nuages, index levé, rayons au bout du doigt.
-- Montée de la main (demande de Hamdi, 28/12/2026) : elle vient du BAS (le groupe est retourné : y positif = plus bas) ; 11 faisceaux sortent du bout de l'index, en éventail vers le HAUT seulement (`main/Faisceaux.tsx`, un seul plan).
-- Curseur (demande de Hamdi, 28/12/2026) : flèche en or (`public/fleche*.png`, variables `--fleche` et `--fleche-lien` dans base.css), à la place de l'ancien viseur rond.
+- Montée de la main (demande de Hamdi, 28/12/2026) : elle vient du BAS (le groupe est retourné : y positif = plus bas). Les 5 rayons d'origine, mêmes couleurs, sortent du doigt APRÈS que la main est sortie (`Rayon` dans `main/MainDoree.tsx`).
+- Curseur (demande de Hamdi, 28/12/2026) : celui de l'ordinateur, rien de dessiné par le site. L'ancien viseur rond est supprimé.
 - Luminosité : Hamdi la veut comme elle est, ne pas y toucher.
 - Aucun lien vers ce dépôt sur le portfolio (demande de Hamdi, 28/12/2026 : le dépôt va devenir privé). Seul le lien vers son profil GitHub reste, en bas de page.
 - Logo : plus de « H. ». Quand on quitte l'accueil, les particules de HAMDI volent en haut à gauche et forment le logo (uLogo dans MotEnParticules.tsx) ; une fois posé, LogoParticules.tsx (canvas 2D dans l'en-tête) prend le relais au premier plan, avec un fondu sombre en haut de l'écran.
