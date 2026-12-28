@@ -493,7 +493,9 @@ main button {
 /* Sans la 3D (voir GardeScene.tsx) : le nom que dessinaient les particules, en simple texte doré. */
 .accueil-nom {
   position: absolute;
-  inset: 34vh var(--marge) auto;
+  /* La section commence à 66vh (la marge du sous-titre la pousse vers le bas) :
+     -32vh place le nom à 34vh du haut de la page, juste au-dessus du sous-titre. */
+  inset: -32vh var(--marge) auto;
   text-align: center;
   font-size: clamp(64px, 19vw, 240px);
   font-weight: 800;
