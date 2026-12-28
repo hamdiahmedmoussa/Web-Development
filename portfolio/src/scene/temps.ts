@@ -11,3 +11,6 @@ export const TEMPS = {
 
 /** Durée totale de l'intro : l'interface apparaît après. */
 export const FIN_INTRO = TEMPS.debutMot2 + TEMPS.dureeMot2;
+
+/** La main monte des nuages pendant que « HAMDI » finit de se former. */
+export const MONTEE_MAIN = { debut: FIN_INTRO - 1.2, duree: 2.2 };

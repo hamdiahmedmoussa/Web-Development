@@ -16,7 +16,7 @@ export function Effets({ niveau }: { niveau: "halo" | "tous" }) {
   return (
     <EffectComposer multisampling={0}>
       <Bloom mipmapBlur intensity={0.8} luminanceThreshold={0.45} luminanceSmoothing={0.3} />
-      <Vignette offset={0.25} darkness={0.75} />
+      <Vignette offset={0.25} darkness={0.6} />
       <Noise opacity={0.035} />
     </EffectComposer>
   );
