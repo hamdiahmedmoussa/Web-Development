@@ -2,7 +2,7 @@
   LA LANGUE DU SITE (FR / EN)
   Un « contexte » React : tout composant peut demander le contenu dans la langue choisie
   avec useContenu(), sans le recevoir de son parent.
-  - Au premier passage : français si le navigateur est en français, anglais sinon.
+  - Au premier passage : français à Djibouti ou si le navigateur est en français, arabe, somali ou afar, anglais sinon.
   - Le choix du visiteur est retenu dans son navigateur (s'il le permet).
   - <html lang="…"> suit la langue : les lecteurs d'écran prononcent correctement.
 */
@@ -23,7 +23,9 @@ function langueDeDepart(): Langue {
   } catch {
     // Stockage bloqué : on suit la langue du navigateur.
   }
-  return navigator.language?.toLowerCase().startsWith("fr") ? "fr" : "en";
+  // À Djibouti, beaucoup de téléphones sont réglés en anglais ou en arabe : on y montre le français (et les prix en FDJ).
+  const aDjibouti = Intl.DateTimeFormat().resolvedOptions().timeZone === "Africa/Djibouti";
+  return aDjibouti || /^(fr|ar|so|aa)/.test(navigator.language?.toLowerCase() ?? "") ? "fr" : "en";
 }
 
 const Contexte = createContext<{ langue: Langue; changer: (l: Langue) => void; c: Contenu }>({

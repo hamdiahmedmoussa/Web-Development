@@ -10,7 +10,9 @@ import "./Entete.css";
  */
 export function Entete() {
   return (
-    <BarreVerre>
+    <>
+      {config.estUneMaquette && <p className="entete__maquette">Site de démonstration : prix et horaires à confirmer.</p>}
+      <BarreVerre>
       {/* Logo provisoire en texte : remplacer par public/images/logo/logo.png */}
       <a className="entete__logo" href="#haut" aria-label={`${config.nom}, retour en haut`}>
         Han's <span>Cake</span>
@@ -19,6 +21,7 @@ export function Entete() {
       <a href="#boutiques" className="entete__statut">
         <Statut horaires={config.boutiques[0].horaires} compact />
       </a>
-    </BarreVerre>
+      </BarreVerre>
+    </>
   );
 }

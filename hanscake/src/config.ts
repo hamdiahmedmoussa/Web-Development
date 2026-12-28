@@ -45,7 +45,7 @@ export const config = {
   tailleBoite: 3,
 
   /**
-   * Boutiques : il y en a plusieurs, ajoute-les ici. HORAIRES = EXEMPLES À CONFIRMER.
+   * Boutiques : il y en a plusieurs, ajoute-les ici. HORAIRES = relevés sur leurs fiches Google le 28/12/2026, À CONFIRMER avec eux.
    * horaires : pour chaque jour (0 = dimanche … 6 = samedi), [ouverture, fermeture]
    * au format "HH:MM", ou null si la boutique est fermée ce jour-là.
    * recherche : ce que Google Maps doit chercher pour trouver la boutique.
@@ -56,13 +56,13 @@ export const config = {
       adresse: "Rue de Rome, Djibouti",
       recherche: "Han'sCake, Rue de Rome, Djibouti",
       horaires: {
-        0: ["07:00", "21:00"],
-        1: ["07:00", "21:00"],
-        2: ["07:00", "21:00"],
-        3: ["07:00", "21:00"],
-        4: ["07:00", "21:00"],
-        5: ["15:00", "21:00"], // vendredi
-        6: ["07:00", "21:00"],
+        0: ["06:30", "23:00"],
+        1: ["06:30", "23:00"],
+        2: ["06:30", "22:00"],
+        3: ["06:30", "23:00"],
+        4: ["06:30", "23:00"],
+        5: ["12:30", "23:00"], // vendredi : Google écrit « 12:30 AM », sans doute 12 h 30
+        6: ["06:30", "23:00"],
       } as Horaires,
     },
     {
@@ -71,13 +71,13 @@ export const config = {
       adresse: "Cité Saoudi, Djibouti",
       recherche: "Han's Cake, Cité Saoudi, Djibouti",
       horaires: {
-        0: ["07:00", "21:00"],
-        1: ["07:00", "21:00"],
-        2: ["07:00", "21:00"],
-        3: ["07:00", "21:00"],
-        4: ["07:00", "21:00"],
-        5: ["15:00", "21:00"],
-        6: ["07:00", "21:00"],
+        0: ["06:30", "22:30"],
+        1: ["06:30", "22:30"],
+        2: ["06:30", "22:30"],
+        3: ["06:30", "22:30"],
+        4: ["06:30", "22:30"],
+        5: ["07:00", "22:30"],
+        6: ["06:30", "22:30"],
       } as Horaires,
     },
   ],

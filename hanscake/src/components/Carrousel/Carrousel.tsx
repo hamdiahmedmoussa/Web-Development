@@ -89,9 +89,9 @@ export function Carrousel() {
     <section id="parfums" className="carrousel" aria-roledescription="carrousel" aria-labelledby="titre-frigo" onKeyDown={clavier}>
       <div className="conteneur">
         <h2 id="titre-frigo" className="carrousel__titre">
-          Dans notre frigo aujourd'hui
+          Dans notre frigo
         </h2>
-        <p className="carrousel__intro">Les gâteaux prêts à emporter, ou à commander pour le jour de votre choix.</p>
+        <p className="carrousel__intro">Quelques-uns de nos gâteaux, à commander la veille au plus tard.</p>
       </div>
 
       {/*

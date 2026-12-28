@@ -147,6 +147,7 @@
 }
 
 .grand-chiffre b {
+  white-space: nowrap;
   font-family: var(--serif);
   font-weight: 750;
   letter-spacing: -0.03em;

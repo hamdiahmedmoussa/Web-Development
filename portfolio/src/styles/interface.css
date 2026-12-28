@@ -270,7 +270,8 @@ main button {
     width: auto;
     padding: 22px 26px 14px;
     clip-path: url(#forme-rail-tel);
-    background: linear-gradient(180deg, rgba(40, 30, 18, 0.6), rgba(16, 12, 8, 0.8));
+    /* Presque opaque : sinon les prix se lisent à travers les numéros. */
+    background: linear-gradient(180deg, rgba(40, 30, 18, 0.96), rgba(16, 12, 8, 0.98));
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
   }

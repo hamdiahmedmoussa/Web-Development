@@ -1,3 +1,13 @@
+/* Une ligne fine, avant la barre : dit d'emblée que c'est une démonstration. */
+.entete__maquette {
+  margin: 0;
+  padding: 6px var(--marge);
+  background: var(--fond-profond);
+  color: var(--texte);
+  font-size: 0.75rem;
+  text-align: center;
+}
+
 .entete__logo {
   font-family: var(--police-logo);
   font-weight: 400;

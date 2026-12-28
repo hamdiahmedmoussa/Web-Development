@@ -14,7 +14,7 @@ export const moi = {
 export const intro = fr.intro;
 
 export const sections = [
-  { id: "competences", numero: "02", titre: "What I can do, on the fingers of one hand", court: "Skills" },
+  { id: "competences", numero: "02", titre: "What I can do, in five points", court: "Skills" },
   { id: "projets", numero: "03", titre: "Five websites, five trades", court: "Projects" },
   { id: "services", numero: "04", titre: "What I do for a business", court: "Services" },
   { id: "process", numero: "05", titre: "From the first chat to a live website", court: "Steps" },
@@ -76,7 +76,7 @@ const textesProjets: Record<string, Pick<fr.Projet, "metier" | "resume" | "point
   "la-ligne": {
     metier: "Barber shop (made-up business)",
     resume: "A concept booking project: the client picks services, a barber and a free slot. Total price and duration update live.",
-    points: ["Three-step booking", "Free slots by time and barber", "Friday afternoon only", "Summary sent on WhatsApp"],
+    points: ["Three-step booking", "Free slots by time and barber", "On Fridays, open in the afternoon only", "Summary sent on WhatsApp"],
   },
   "maison-corail": {
     metier: "Guest house in Tadjourah (made-up business)",
@@ -98,7 +98,7 @@ export const details: Record<string, fr.DetailProjet> = {
       { titre: "Open or closed", detail: "The status of both shops, computed on Djibouti time." },
       { titre: "WhatsApp order", detail: "The message is ready to send, with a preview before sending." },
     ],
-    verifie: ["Ordering rules taken from a real WhatsApp conversation with the shop", "Website live on Cloudflare"],
+    verifie: ["Shown with the shop's agreement", "Ordering rules given by the shop", "Prices and opening hours still to be confirmed", "Website live on Cloudflare"],
   },
   "diva-salon": {
     ...fr.details["diva-salon"],
@@ -109,7 +109,7 @@ export const details: Record<string, fr.DetailProjet> = {
       { titre: "“I want this style”", detail: "From the gallery, the client sends the look she likes." },
       { titre: "Time of day", detail: "Morning, afternoon or evening, confirmed by the salon." },
     ],
-    verifie: ["Women only, at Bawadi Mall (the salon's Instagram and Facebook)", "No prices shown until they are confirmed"],
+    verifie: ["Unofficial mock-up, made as an example", "Women only, at Bawadi Mall (the salon's Instagram and Facebook)", "No prices shown until they are confirmed"],
   },
   "allo-pizza": {
     ...fr.details["allo-pizza"],
@@ -120,7 +120,7 @@ export const details: Record<string, fr.DetailProjet> = {
       { titre: "WhatsApp order", detail: "The restaurant gets a complete order, ready to confirm." },
       { titre: "Opening hours", detail: "“Open until 11 pm” or “We open at 4 pm”, on Djibouti time." },
     ],
-    verifie: ["The only verified fact about Allo Pizza: they deliver", "Menu and prices shown as examples"],
+    verifie: ["Unofficial mock-up, made as an example", "Sample menu, prices and opening hours, to be replaced by the real ones"],
   },
   "la-ligne": {
     ...fr.details["la-ligne"],
@@ -240,7 +240,7 @@ export const parcours = [
 ];
 
 export const ui: typeof fr.ui = {
-  titrePage: "Hamdi · Portfolio",
+  titrePage: "Hamdi · Websites and web apps",
   h1: "Hamdi, portfolio",
   retourHaut: "Hamdi, back to top",
   sectionsAria: "Sections",
@@ -267,18 +267,18 @@ export const ui: typeof fr.ui = {
   contactBouton: "Message me on WhatsApp",
   contactAppeler: "or call",
   contactEcrire: "or email",
-  faitMain: (ville, annee) => `Handmade in ${ville}, ${annee}.`,
+  faitMain: (ville, annee) => `Made in ${ville}, ${annee}.`,
   retourEnHaut: "Back to top",
   email: "Email",
   projet: {
     apercu: "Overview",
     fonctionnalites: "Features",
-    stack: "Tech stack",
-    verifie: "What is verified",
+    stack: "Technologies used",
+    verifie: "About this project",
     code: "Source code",
     demo: "Demo",
     natureConcept: "Concept project",
-    natureVrai: "Real business",
+    natureVrai: "Mock-up for a real business",
     titre: (nom) => `${nom} · A project by Hamdi`,
     introuvable: "This project does not exist.",
     introuvableTitre: "Project not found",
@@ -289,7 +289,7 @@ export const ui: typeof fr.ui = {
     codePublic: "The code is public, in this folder of my GitHub repository:",
     voirCode: "See the code on GitHub",
     ouvrirSite: "Open the live website",
-    pasEnLigne: "Not online yet. The website runs locally with npm run dev, in this folder:",
+    pasEnLigne: "This mock-up is not published yet. Message me and I will show it to you.",
     sectionsAria: "Project sections",
     navAria: (nom) => `${nom} project navigation`,
     replier: "Collapse the sidebar",

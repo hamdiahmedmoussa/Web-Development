@@ -91,7 +91,7 @@ export function PiedDePage() {
 
         {config.estUneMaquette && (
           <p className="pied__mention">
-            Site de démonstration, présenté avec l'accord de {config.nom}. Les demandes envoyées par le formulaire
+            Site de démonstration, présenté avec l'accord de {config.nom}. Les prix et les horaires sont à confirmer. Les demandes envoyées par le formulaire
             arrivent chez son créateur : pour une vraie commande, écrivez directement à la boutique au{" "}
             {config.telephoneAffiche}.
           </p>

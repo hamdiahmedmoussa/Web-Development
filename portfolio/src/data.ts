@@ -16,6 +16,11 @@ export const moi = {
   /** Le même numéro, lisible. */
   whatsappLisible: "+253 77 58 37 19",
   github: "https://github.com/hamdiahmedmoussa",
+  /**
+   * Montrer « Code source » sur les pages de projet et « GitHub » en bas de page ?
+   * Reste sur false tant que le dépôt contient des notes de travail (offre/, CLAUDE.md, cours/).
+   */
+  codeVisible: false,
   /** E-mail affiché sur le site (accord de Hamdi le 28/11/2026). */
   email: "hamdiahmedmoussa@gmail.com",
 };
@@ -31,7 +36,7 @@ export const intro = {
  * de la section, écrit comme une phrase (pas de « Les offres » : on dit ce qu'il y a dedans).
  */
 export const sections = [
-  { id: "competences", numero: "02", titre: "Ce que je sais faire, sur les doigts d'une main", court: "Compétences" },
+  { id: "competences", numero: "02", titre: "Ce que je sais faire, en cinq points", court: "Compétences" },
   { id: "projets", numero: "03", titre: "Cinq sites, cinq métiers", court: "Projets" },
   { id: "services", numero: "04", titre: "Ce que je fais pour un commerce", court: "Services" },
   { id: "process", numero: "05", titre: "De la première discussion au site en ligne", court: "Étapes" },
@@ -51,7 +56,7 @@ export const menu = [{ id: "accueil", numero: "01", label: "Accueil" }, ...secti
 export const competences = [
   {
     nom: "HTML & CSS",
-    detail: "Des pages pensées pour le téléphone d'abord, lisibles au clavier, légères (images en WebP).",
+    detail: "Des pages pensées pour le téléphone d'abord, utilisables au clavier, légères (images en WebP).",
     preuve: "Les 5 sites de la section Projets",
   },
   {
@@ -112,7 +117,7 @@ export const projets: Projet[] = [
     metier: "Salon de beauté réservé aux femmes, Bawadi Mall",
     resume:
       "Maquette pour un salon de beauté : la cliente choisit une prestation ou un style vu dans les réalisations, puis demande un rendez-vous sur WhatsApp.",
-    points: ["Motif de henné qui se dessine à l'ouverture", "Réservation d'un toucher", "« Je veux ce style » depuis la galerie", "Matin, après-midi ou fin de journée"],
+    points: ["Motif de henné qui se dessine à l'ouverture", "Réservation en un toucher", "« Je veux ce style » depuis la galerie", "Matin, après-midi ou fin de journée"],
     image: "/projets/diva-salon.webp",
     lien: "",
   },
@@ -134,7 +139,7 @@ export const projets: Projet[] = [
     metier: "Barbier (salon inventé)",
     resume:
       "Projet concept de réservation : le client choisit ses prestations, son barbier et un créneau libre. Le total et la durée se calculent en direct.",
-    points: ["Réservation en trois étapes", "Créneaux libres selon l'heure et le barbier", "Vendredi après-midi seulement", "Récapitulatif envoyé sur WhatsApp"],
+    points: ["Réservation en trois étapes", "Créneaux libres selon l'heure et le barbier", "Le vendredi, ouvert l'après-midi seulement", "Récapitulatif envoyé sur WhatsApp"],
     image: "/projets/la-ligne.webp",
     lien: "",
   },
@@ -177,20 +182,20 @@ export const details: Record<string, DetailProjet> = {
       { titre: "Commande WhatsApp", detail: "Le message est prêt à envoyer, avec un aperçu avant l'envoi." },
     ],
     stack: ["React", "Vite", "TypeScript", "Motion", "CSS simple", "Cloudflare Workers"],
-    verifie: ["Règles de commande tirées d'une vraie conversation WhatsApp avec la boutique", "Site en ligne sur Cloudflare"],
+    verifie: ["Présenté avec l'accord de la boutique", "Règles de commande données par la boutique", "Prix et horaires à confirmer avec elle", "Site en ligne sur Cloudflare"],
   },
   "diva-salon": {
     barre: true,
     dossier: "diva-salon",
-    chiffre: { valeur: "1 500", libelle: "abonnées Instagram environ, la clientèle visée par le site" },
+    chiffre: { valeur: "1 500", libelle: "abonnés Instagram environ, la clientèle visée par le site" },
     fonctionnalites: [
       { titre: "Motif de henné", detail: "Le seul moment animé : un motif qui se dessine à l'ouverture." },
-      { titre: "Réservation d'un toucher", detail: "Chaque prestation s'ajoute à la demande de rendez-vous." },
+      { titre: "Réservation en un toucher", detail: "Chaque prestation s'ajoute à la demande de rendez-vous." },
       { titre: "« Je veux ce style »", detail: "Depuis la galerie, la cliente envoie le modèle qu'elle aime." },
       { titre: "Moment de la journée", detail: "Matin, après-midi ou fin de journée, confirmé par le salon." },
     ],
     stack: ["React", "Vite", "TypeScript", "Motion", "CSS simple", "Vitest"],
-    verifie: ["Réservé aux femmes, au Bawadi Mall (Instagram et Facebook du salon)", "Aucun prix affiché tant qu'il n'est pas confirmé"],
+    verifie: ["Maquette non officielle, faite pour l'exemple", "Réservé aux femmes, au Bawadi Mall (Instagram et Facebook du salon)", "Aucun prix affiché tant qu'il n'est pas confirmé"],
   },
   "allo-pizza": {
     barre: true,
@@ -203,7 +208,7 @@ export const details: Record<string, DetailProjet> = {
       { titre: "Horaires", detail: "« Ouvert jusqu'à 23 h » ou « Nous ouvrons à 16 h », à l'heure de Djibouti." },
     ],
     stack: ["React", "Vite", "TypeScript", "Motion", "NumberFlow", "Vitest"],
-    verifie: ["Seul fait vérifié sur Allo Pizza : la livraison", "Carte et prix affichés comme exemples"],
+    verifie: ["Maquette non officielle, faite pour l'exemple", "Carte, prix et horaires d'exemple, à remplacer par les vrais"],
   },
   "la-ligne": {
     barre: true,
@@ -245,7 +250,7 @@ export const offres = {
       prix: 35000,
       prixNormal: 50000,
       delai: "7 jours",
-      inclus: ["Site sur une page, pensé téléphone", "Jusqu'à 10 produits ou prestations", "WhatsApp, appel, itinéraire Google Maps", "Ouvert / fermé à votre heure locale", "Fiche Google Maps et nom de domaine"],
+      inclus: ["Site sur une page, pensé pour le téléphone", "Jusqu'à 10 produits ou prestations", "WhatsApp, appel, itinéraire Google Maps", "Ouvert / fermé à votre heure locale", "Fiche Google Maps et nom de domaine"],
       enAvant: false,
     },
     {
@@ -259,7 +264,7 @@ export const offres = {
     },
     {
       nom: "Signature",
-      pourQui: "Une marque qui marque les esprits",
+      pourQui: "Une marque dont on se souvient",
       prix: 100000,
       prixNormal: 130000,
       delai: "14 jours",
@@ -352,7 +357,7 @@ export const parcours = [
     quand: "2026 – 2027",
     titre: "Troisième année, pour la licence",
     lieu: "Université de Djibouti, école d'ingénieurs",
-    detail: "Licence en ingénierie électrique et énergétique : la dernière année avant le bac+3.",
+    detail: "Licence en ingénierie électrique et énergétique : l'année du bac+3.",
     maintenant: true,
   },
   { quand: "Avril – mai 2027", titre: "Premier stage", lieu: "À venir", detail: "", avenir: true },
@@ -363,7 +368,7 @@ export const parcours = [
  * La version anglaise est dans data.en.ts, avec exactement les mêmes clés.
  */
 export const ui = {
-  titrePage: "Hamdi · Portfolio",
+  titrePage: "Hamdi · Sites et applications web",
   h1: "Hamdi, portfolio",
   retourHaut: "Hamdi, retour en haut",
   sectionsAria: "Sections",
@@ -396,19 +401,19 @@ export const ui = {
   contactAppeler: "ou appeler le",
   contactEcrire: "ou écrire à",
   // Pied de page
-  faitMain: (ville: string, annee: number) => `Fait à la main, à ${ville}, en ${annee}.`,
+  faitMain: (ville: string, annee: number) => `Fait à ${ville}, en ${annee}.`,
   retourEnHaut: "Retour en haut",
   email: "E-mail",
   // Pages projets
   projet: {
     apercu: "Aperçu",
     fonctionnalites: "Fonctionnalités",
-    stack: "Stack technique",
-    verifie: "Ce qui est vérifié",
+    stack: "Technologies utilisées",
+    verifie: "À savoir sur ce projet",
     code: "Code source",
     demo: "Démo",
     natureConcept: "Projet concept",
-    natureVrai: "Vrai commerce",
+    natureVrai: "Maquette pour un vrai commerce",
     titre: (nom: string) => `${nom} · Projet de Hamdi`,
     introuvable: "Ce projet n’existe pas.",
     introuvableTitre: "Projet introuvable",
@@ -419,7 +424,7 @@ export const ui = {
     codePublic: "Le code est public, dans ce dossier de mon dépôt GitHub :",
     voirCode: "Voir le code sur GitHub",
     ouvrirSite: "Ouvrir le site en ligne",
-    pasEnLigne: "Pas encore en ligne. Le site tourne en local avec npm run dev, dans ce dossier :",
+    pasEnLigne: "Cette maquette n'est pas encore publiée. Écrivez-moi et je vous la montre.",
     sectionsAria: "Sections du projet",
     navAria: (nom: string) => `Navigation du projet ${nom}`,
     replier: "Replier la barre",

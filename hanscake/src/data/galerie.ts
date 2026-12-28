@@ -41,7 +41,7 @@ export const themes: Theme[] = [
       { fichier: "mariage-blanc-dore", description: "Gâteau blanc à étages, motifs dorés" },
       { fichier: "mariage-deux-tons", description: "Gâteau à étages blanc et chocolat" },
       { fichier: "mariage-bleu", description: "Gâteau bleu à trois étages et roses" },
-      { fichier: "mariage-couple", description: "Gâteau blanc avec figurine des mariés" },
+      { fichier: "mariage-couple", description: "Gâteau blanc à trois étages, fleurs blanches" },
     ],
   },
   {

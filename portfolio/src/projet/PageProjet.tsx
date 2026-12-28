@@ -10,10 +10,10 @@ import { useContenu } from "../langue";
 import { srcSet } from "../lib-images";
 import { BarreIncurvee, FormeBarre, type Element } from "./BarreIncurvee";
 
-const DEPOT = "https://github.com/hamdiahmedmoussa/web-development/tree/claude/bonsoir-dfiqdz";
+const DEPOT = "https://github.com/hamdiahmedmoussa/web-development/tree/main";
 
 export function PageProjet() {
-  const { details, projets, ui } = useContenu();
+  const { details, moi, projets, ui } = useContenu();
   const t = ui.projet;
   const { id = "" } = useParams();
   const projet = projets.find((p) => p.id === id);
@@ -32,11 +32,11 @@ export function PageProjet() {
             },
             { id: "stack", libelle: t.stack, icone: "stack" },
             { id: "resultats", libelle: t.verifie, icone: "resultats" },
-            { id: "code", libelle: t.code, icone: "code" },
+            ...(moi.codeVisible ? [{ id: "code", libelle: t.code, icone: "code" } as Element] : []),
             { id: "demo", libelle: t.demo, icone: "demo" },
           ]
         : [],
-    [detail, t],
+    [detail, moi, t],
   );
 
   useEffect(() => {
@@ -132,18 +132,20 @@ export function PageProjet() {
           <ul className="verifie">{detail.verifie.map((v) => <li key={v}>{v}</li>)}</ul>
         </section>
 
-        <section id="code" data-section>
-          <h2>{t.code}</h2>
-          <p>{t.codePublic} <code>{detail.dossier}/</code></p>
-          <a className="bouton-or" href={`${DEPOT}/${detail.dossier}`} target="_blank" rel="noopener noreferrer">{t.voirCode}</a>
-        </section>
+        {moi.codeVisible && (
+          <section id="code" data-section>
+            <h2>{t.code}</h2>
+            <p>{t.codePublic} <code>{detail.dossier}/</code></p>
+            <a className="bouton-or" href={`${DEPOT}/${detail.dossier}`} target="_blank" rel="noopener noreferrer">{t.voirCode}</a>
+          </section>
+        )}
 
         <section id="demo" data-section>
           <h2>{t.demo}</h2>
           {projet.lien ? (
             <a className="bouton-or" href={projet.lien} target="_blank" rel="noopener noreferrer">{t.ouvrirSite}</a>
           ) : (
-            <p>{t.pasEnLigne} <code>{detail.dossier}/</code></p>
+            <p>{t.pasEnLigne}</p>
           )}
         </section>
       </main>

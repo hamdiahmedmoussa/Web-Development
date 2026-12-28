@@ -15,9 +15,11 @@ export function PiedDePage() {
           {ui.faitMain(moi.ville, moi.annee)}
         </span>
         <a href={`mailto:${moi.email}`}>{ui.email}</a>
-        <a href={moi.github} target="_blank" rel="noopener noreferrer">
-          GitHub
-        </a>
+        {moi.codeVisible && (
+          <a href={moi.github} target="_blank" rel="noopener noreferrer">
+            GitHub
+          </a>
+        )}
         <a href="#accueil">{ui.retourEnHaut}</a>
       </div>
       <motion.p

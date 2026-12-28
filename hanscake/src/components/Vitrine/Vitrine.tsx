@@ -19,7 +19,7 @@ export function Vitrine() {
           <h2 id="titre-vitrine" className="vitrine__titre">
             Au comptoir, sans commander
           </h2>
-          <p className="vitrine__intro">Ce que vous trouvez chaque jour dans notre vitrine, rue de Rome. Prix à la pièce.</p>
+          <p className="vitrine__intro">Des pâtisseries de notre vitrine, à la pièce.</p>
         </div>
 
         <ul className="vitrine__liste">
