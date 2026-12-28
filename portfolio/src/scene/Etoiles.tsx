@@ -7,12 +7,16 @@ import { useFrame } from "@react-three/fiber";
 import { useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import { appareil } from "../appareil";
+import { REGLAGES } from "../qualite";
+import { nuit } from "./nuit";
 
 const vertexShader = /* glsl */ `
   uniform float uTemps;
   uniform float uTaille;
   uniform float uPixel;
   uniform float uDerive;
+  uniform float uNuit;
+  uniform float uReste; // les points d'indice plus petit restent la nuit, les autres s'éteignent
   attribute float aHasard;
   varying float vEclat;
 
@@ -28,6 +32,7 @@ const vertexShader = /* glsl */ `
     gl_PointSize = uTaille * uPixel * (0.4 + aHasard) / -mv.z;
     // Scintillement : chaque point a sa propre phase.
     vEclat = 0.45 + 0.55 * sin(uTemps * (0.6 + aHasard * 1.6) + aHasard * 50.0);
+    if (float(gl_VertexID) >= uReste) vEclat *= 1.0 - uNuit;
   }
 `;
 
@@ -88,14 +93,16 @@ export function ChampDePoints({ nombre, placer, taille, couleur, opacite, derive
       uDerive: { value: appareil.mouvementReduit ? 0 : derive },
       uCouleur: { value: new THREE.Color(couleur) },
       uOpacite: { value: opacite },
+      uNuit: { value: 0 },
+      uReste: { value: Math.round(nombre * REGLAGES[0].etoiles) },
     }),
-    [taille, derive, couleur, opacite],
+    [taille, derive, couleur, opacite, nombre],
   );
 
   useFrame((etat) => {
-    if (materiau.current && !appareil.mouvementReduit) {
-      materiau.current.uniforms.uTemps.value = etat.clock.elapsedTime;
-    }
+    if (!materiau.current) return;
+    materiau.current.uniforms.uNuit.value = nuit();
+    if (!appareil.mouvementReduit) materiau.current.uniforms.uTemps.value = etat.clock.elapsedTime;
   });
 
   return (

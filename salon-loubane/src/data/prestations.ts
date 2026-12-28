@@ -1,9 +1,8 @@
 import type { Categorie } from "../types";
 
 /*
-  Les prestations du salon. EXEMPLES À CONFIRMER avec Diva Salon :
-  la bio dit seulement « salon de beauté et coiffure ». Pas de prix inventés :
-  le salon les donne sur WhatsApp tant qu'on n'a pas sa vraie carte.
+  Les prestations du salon : des exemples (le salon est inventé).
+  Pas de prix : ils se donnent sur WhatsApp, selon la prestation.
 */
 export const categories: Categorie[] = [
   {

@@ -1,9 +1,9 @@
-# Cours 1 · Diva Salon
+# Cours 1 · Salon Loubane
 
 **Ce que tu sauras faire à la fin** : un site React complet, découpé en composants, avec un formulaire
 qui prépare un message WhatsApp, un état « ouvert / fermé » juste à l'heure de Djibouti, et des tests.
 
-Le vrai projet est dans `diva-salon/`. Tu vas le reconstruire dans `entrainement/diva-salon/`.
+Le vrai projet est dans `salon-loubane/`. Tu vas le reconstruire dans `entrainement/salon-loubane/`.
 
 ---
 
@@ -158,8 +158,8 @@ Prépare le dossier d'entraînement :
 ```bash
 cd web-development
 mkdir -p entrainement && cd entrainement
-npm create vite@latest diva-salon -- --template react-ts
-cd diva-salon
+npm create vite@latest salon-loubane -- --template react-ts
+cd salon-loubane
 npm install
 npm install motion
 npm install -D vitest
@@ -170,7 +170,7 @@ Pour chaque étape : **écris d'abord**, vérifie le résultat, **puis seulement
 
 | # | Objectif | Ce que tu dois voir | Indice | Comparer avec |
 |---|---|---|---|---|
-| 1 | Vider le modèle Vite ; créer `config.ts` avec le nom, le numéro et l'adresse | « Diva Salon » affiché depuis `config.nom` | `export const config = { … }` | `src/config.ts` |
+| 1 | Vider le modèle Vite ; créer `config.ts` avec le nom, le numéro et l'adresse | « Salon Loubane » affiché depuis `config.nom` | `export const config = { … }` | `src/config.ts` |
 | 2 | `types.ts` : `Categorie`, `Prestation` ; `data/prestations.ts` avec 2 catégories | — (rien à l'écran, mais aucune erreur TypeScript) | Une catégorie = `{ id, nom, prestations: [...] }` | `src/types.ts`, `src/data/prestations.ts` |
 | 3 | Composant `Prestations` qui affiche la carte | Les catégories et leurs prestations | Deux `.map()` imbriqués, chacun avec une `key` | `components/Prestations/` |
 | 4 | `lib/whatsapp.ts` : `creerMessage` et `creerLienWhatsApp` **+ un test** | `npx vitest run` : test vert | Teste d'abord avec un objet écrit à la main | `src/lib/whatsapp.ts` et `.test.ts` |

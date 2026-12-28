@@ -14,7 +14,6 @@ import { Projets } from "./interface/Projets";
 import { Rail } from "./interface/Rail";
 import { Services } from "./interface/Services";
 import { Titre } from "./interface/Titre";
-import { Viseur } from "./interface/Viseur";
 import { GardeScene } from "./scene/GardeScene";
 import { FIN_INTRO } from "./scene/temps";
 
@@ -84,7 +83,6 @@ export default function App() {
       )}
       <Entete visible={introFinie} />
       <Rail visible={introFinie} />
-      {appareil.pointeurFin && !appareil.mouvementReduit && <Viseur />}
 
       <main>
         {/* Accueil : le nom en particules est dans la scène 3D, derrière ce bloc. */}

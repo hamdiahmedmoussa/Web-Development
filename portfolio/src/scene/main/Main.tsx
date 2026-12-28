@@ -17,7 +17,7 @@ import { clone } from "three/examples/jsm/utils/SkeletonUtils.js";
 import { appareil } from "../../appareil";
 import { defilement } from "../../defilement";
 import { horloge, lisse } from "../horloge";
-import { FIN_INTRO } from "../temps";
+import { MONTEE_MAIN } from "../temps";
 import { DOIGTS, POSES, melanger, poseDuCompte, type Doigt } from "./poses";
 
 const FICHIER = "/models/main-droite.glb";
@@ -156,14 +156,17 @@ export function Main() {
     if (!g) return;
     // La main monte de la mer de nuages à la fin de l'intro, puis « respire » doucement.
     const t = horloge.depuisDebut();
-    const montee = appareil.mouvementReduit ? 1 : lisse((t - (FIN_INTRO - 1.2)) / 2.2);
+    const montee = appareil.mouvementReduit ? 1 : lisse((t - MONTEE_MAIN.debut) / MONTEE_MAIN.duree);
     const temps = etat.clock.elapsedTime;
     const souffle = appareil.mouvementReduit ? 0 : Math.sin(temps * 0.9) * 0.003;
-    g.position.y = (montee - 1) * 0.25 + souffle;
+    // Le groupe parent est retourné (demi-tour sur Z) : ici, un y POSITIF veut dire « plus bas » à l'écran.
+    // 0,34 × l'échelle de la main = assez pour partir entièrement sous le bord de l'écran.
+    g.position.y = (1 - montee) * 0.34 + souffle;
     g.rotation.set(pose.poignet[0], pose.poignet[1] + (appareil.mouvementReduit ? 0 : Math.sin(temps * 0.4) * 0.04), pose.poignet[2]);
     g.visible = montee > 0.001;
     bout.index = chaines.get("index-finger")!.os.at(-1)!;
-  });
+    // Priorité -0,5 : après le placement de la main (-1), avant la lueur et les faisceaux (0) qui suivent le doigt.
+  }, -0.5);
 
   return (
     <group ref={groupe}>

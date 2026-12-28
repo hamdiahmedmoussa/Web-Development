@@ -19,7 +19,7 @@ Le but n'est pas de relire le code : c'est de **pouvoir le réécrire seul**, et
 
 | # | Projet | Ce que tu apprends en plus | Cours |
 |---|---|---|---|
-| 1 | **Diva Salon** | Composants, props, état, contexte, formulaires, `<dialog>`, lien WhatsApp, tests | [01-diva-salon.md](01-diva-salon.md) |
+| 1 | **Salon Loubane** | Composants, props, état, contexte, formulaires, `<dialog>`, lien WhatsApp, tests | [01-salon-loubane.md](01-salon-loubane.md) |
 | 2 | **Han'sCake** | Deux thèmes avec les variables CSS, galerie et carrousel, calculs testés, animations au défilement | à venir |
 | 3 | **Drone piloté par les gestes** | Caméra et MediaPipe, `useRef` contre `useState`, boucle d'animation, première 3D | à venir |
 | 4 | **Bras et main robotiques** | Filtre One Euro, USB (Web Serial), protocole, modèle 3D articulé | à venir |

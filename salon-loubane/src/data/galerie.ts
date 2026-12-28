@@ -3,8 +3,7 @@ import type { Theme } from "../types";
 /*
   LES RÉALISATIONS DU SALON
   Photos attendues dans public/images/galerie/<fichier>.png (ou .webp).
-  À récupérer depuis leur Instagram (@divasalondjibouti), avec leur accord
-  avant toute mise en ligne publique.
+  Pour un vrai client : ses propres photos, avec son accord.
 */
 export const themes: Theme[] = [
   {

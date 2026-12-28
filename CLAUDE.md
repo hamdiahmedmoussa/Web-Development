@@ -14,7 +14,7 @@
 ## Apprentissage (`cours/`)
 
 - Hamdi veut comprendre chaque projet en détail, puis le **reconstruire seul** dans `entrainement/` (ignoré par Git).
-- Ordre : Diva Salon (cours 1 écrit) → Han'sCake → drone → bras → portfolio, puis Python (détecteur, labo Modbus).
+- Ordre : Salon Loubane (cours 1 écrit) → Han'sCake → drone → bras → portfolio, puis Python (détecteur, labo Modbus).
 - Format d'un cours : conception, notions React avec renvoi aux fichiers, tableau d'étapes de reconstruction,
   questions avec réponses repliées, variante personnelle.
 
@@ -54,20 +54,23 @@ dossier `hanscake`). Pour publier : fusionner la branche de travail dans `main`.
 
 Prospection : Han'sCake n'a pas acheté, mais **a accepté que Hamdi montre le site comme exemple** (portfolio, prospection) : c'est aussi une publicité pour eux.
 
-## Projet 2 : `diva-salon/` (salon de beauté)
+## Projet 2 : `salon-loubane/` (salon de beauté)
 
-- Faits vérifiés : **réservé aux femmes**, au **Bawadi Mall**, Instagram @divasalondjibouti (~1 500 abonnés), Facebook « Diva Salon ».
+- **Projet concept** : le salon est inventé (renommé le 28/12/2026 à la demande de Hamdi ; vérifié : aucun salon de ce nom trouvé à Djibouti).
 - Identité : prune, henné, or ; titres Gloock ; motif de henné qui se dessine à l'ouverture.
 - Sections : prestations à réserver d'un toucher, réalisations par thème (« Je veux ce style »),
   demande de rendez-vous (jour + matin / après-midi / fin de journée), aperçu WhatsApp, bon à savoir, salon.
-- Manque : **photos** (Hamdi doit envoyer des captures de leur Instagram), liste exacte des prestations,
-  horaires, téléphone. Aucun prix affiché volontairement.
+- Manque : **photos** des réalisations. Aucun prix affiché volontairement.
 
 ## Projet 3 : `portfolio/` (portfolio de Hamdi)
 
 - Scène 3D (Three.js via @react-three/fiber) : étoiles, mer de nuages, poussière, caméra pilotée par le défilement (Lenis).
 - Intro : « PORTFOLIO » en particules dorées → « HAMDI ». Noir chaud + or vif (dégradé or → ambre) ; une seule police, Manrope (titres 800, petites indications 600). Plus de police mono (zéro barré, capitales espacées = « fait par IA » selon Hamdi), plus de numéros « (07) » ni de mot en or dans les titres : titres = phrases.
 - Main en or (`src/scene/main/`, modèle WebXR MIT, squelette « à plat » → cinématique faite à la main) : monte des nuages, index levé, rayons au bout du doigt.
+- Montée de la main (demande de Hamdi, 28/12/2026) : elle vient du BAS (le groupe est retourné : y positif = plus bas). Les 5 rayons d'origine, mêmes couleurs, sortent du doigt APRÈS que la main est sortie (`Rayon` dans `main/MainDoree.tsx`).
+- Curseur (demande de Hamdi, 28/12/2026) : celui de l'ordinateur, rien de dessiné par le site. L'ancien viseur rond est supprimé.
+- Lumière (demande de Hamdi, 28/12/2026, d'après sa capture) : après « PORTFOLIO », le fond devient presque noir et le reste, sur TOUS les appareils (`scene/nuit.ts`). Le rendu final = celui du niveau de qualité « bas ». Ne pas l'éclaircir.
+- Aucun lien vers ce dépôt sur le portfolio (demande de Hamdi, 28/12/2026 : le dépôt va devenir privé). Seul le lien vers son profil GitHub reste, en bas de page.
 - Logo : plus de « H. ». Quand on quitte l'accueil, les particules de HAMDI volent en haut à gauche et forment le logo (uLogo dans MotEnParticules.tsx) ; une fois posé, LogoParticules.tsx (canvas 2D dans l'en-tête) prend le relais au premier plan, avec un fondu sombre en haut de l'écran.
 - Bilingue FR / EN : textes FR dans `src/data.ts`, EN dans `src/data.en.ts` (mêmes noms, mêmes formes ; prix, liens, images repris de data.ts). Petits textes d'interface dans `ui`. Contexte `src/langue.tsx` (useContenu), bouton en haut à droite. Langue du navigateur au départ ; en anglais, prix en dollars par défaut. Changer un texte = changer les deux fichiers.
 - Accueil : pas de ville dans le sous-titre (Hamdi vise aussi Upwork et Fiverr), deux lignes.
@@ -88,7 +91,7 @@ Prospection : Han'sCake n'a pas acheté, mais **a accepté que Hamdi montre le s
 
 ## Projets 4 à 6 : `allo-pizza/`, `la-ligne/`, `maison-corail/`
 
-- Même structure que `diva-salon/` (config.ts, data/, components/, lib/ testé, horaires de Djibouti).
+- Même structure que `salon-loubane/` (config.ts, data/, components/, lib/ testé, horaires de Djibouti).
 - **Allo Pizza** : vrai commerce (seul fait vérifié : la livraison). Carte, prix et horaires = **exemples** affichés comme tels.
   Panier, quartier + repère, commande WhatsApp. À confirmer avant de leur montrer : carte, prix, horaires, téléphone, quartiers livrés.
 - **La Ligne** (barbier) et **Maison Corail** (maison d'hôtes à Tadjourah) : **projets concept**, commerces inventés,
@@ -139,5 +142,5 @@ Prospection : Han'sCake n'a pas acheté, mais **a accepté que Hamdi montre le s
 ## Prochaines étapes
 
 1. Restaurants : vérifier les candidats, choisir le premier, adapter une démo (carte + commande/réservation WhatsApp).
-2. Diva Salon : récupérer les photos, puis préparer l'aperçu et le message.
+2. Salon Loubane : trouver des photos libres pour la galerie.
 3. Offre écrite : `offre/offre.md` (3 formules 35 000 / 60 000 / 100 000 FDJ, 3 abonnements 2 500 / 5 000 / 15 000 FDJ). Reste : version image une page pour WhatsApp.

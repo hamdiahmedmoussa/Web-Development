@@ -8,6 +8,8 @@ import { useFrame } from "@react-three/fiber";
 import { useMemo, useRef } from "react";
 import * as THREE from "three";
 import { appareil } from "../appareil";
+import { qualite, REGLAGES } from "../qualite";
+import { nuit } from "./nuit";
 
 const vertexShader = /* glsl */ `
   varying vec3 vMonde;
@@ -23,6 +25,7 @@ const fragmentShader = /* glsl */ `
   uniform float uEchelle;
   uniform float uOpacite;
   uniform vec2 uVent;
+  uniform float uClarte;
   varying vec3 vMonde;
 
   // Bruit de valeur : un nombre pseudo-aléatoire par case, lissé entre les cases.
@@ -64,7 +67,11 @@ const fragmentShader = /* glsl */ `
     float distance = length(vMonde.xz - vec2(0.0, -20.0));
     float bord = 1.0 - smoothstep(55.0, 130.0, distance);
 
-    gl_FragColor = vec4(couleur, densite * uOpacite * bord);
+    float alpha = densite * uOpacite * bord;
+    // Avant la nuit, sans les effets de lumière : on éclaircit ici, comme ils le feraient (uClarte = 1).
+    vec3 lumiere = mix(couleur * alpha, pow(couleur * alpha, vec3(1.0 / 2.2)), uClarte);
+    float voile = max(alpha, max(lumiere.r, max(lumiere.g, lumiere.b)));
+    gl_FragColor = vec4(lumiere / max(voile, 0.0001), voile);
   }
 `;
 
@@ -83,14 +90,15 @@ function Couche({ hauteur, echelle, opacite, vent }: CoucheProps) {
       uEchelle: { value: echelle },
       uOpacite: { value: opacite },
       uVent: { value: new THREE.Vector2(...vent) },
+      uClarte: { value: 0 },
     }),
     [echelle, opacite, vent],
   );
 
   useFrame((etat) => {
-    if (materiau.current && !appareil.mouvementReduit) {
-      materiau.current.uniforms.uTemps.value = etat.clock.elapsedTime;
-    }
+    if (!materiau.current) return;
+    materiau.current.uniforms.uClarte.value = REGLAGES[qualite.niveau].effets === "aucun" ? 1 - nuit() : 0;
+    if (!appareil.mouvementReduit) materiau.current.uniforms.uTemps.value = etat.clock.elapsedTime;
   });
 
   return (

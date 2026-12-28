@@ -1,4 +1,4 @@
-// Les « formes » des données du site Diva Salon.
+// Les « formes » des données du site Salon Loubane.
 
 /** Horaires : jour (0 = dimanche … 6 = samedi) → [ouverture, fermeture] ou null. */
 export type Horaires = Record<number, [string, string] | null>;

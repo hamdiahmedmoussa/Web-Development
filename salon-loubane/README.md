@@ -1,7 +1,7 @@
-# Diva Salon · site démo
+# Salon Loubane · projet concept
 
-Maquette de démonstration (site **non officiel**) pour Diva Salon, salon de beauté et coiffure
-réservé aux femmes, au Bawadi Mall, Djibouti. Construite à partir de la démo Han'sCake.
+Projet concept : un salon de beauté **inventé**, réservé aux femmes, pour montrer une demande de
+rendez-vous en ligne. Construite à partir de la démo Han'sCake.
 
 React, Vite, TypeScript, Motion (`motion/react`), CSS simple.
 
@@ -38,9 +38,8 @@ npm test
 
 ⚠️ `config.whatsappRendezVous` est le numéro de Hamdi pendant la démo. Pour le vrai site : celui du salon.
 
-## Ce qui est vérifié, ce qui ne l'est pas
+## Ce qui est inventé
 
-- **Vérifié** (Instagram, Facebook) : salon réservé aux femmes, Bawadi Mall, comptes @divasalondjibouti.
-- **À confirmer** : la liste des prestations, les horaires, le numéro de téléphone.
+- **Inventé** : le salon, son nom, ses prestations et ses horaires. Aucun vrai salon n'est représenté.
 - **À fournir** : les photos des réalisations (`coiffure-1.png`, `mariee-1.png`, `ongles-1.png`, `henne-1.png`…),
-  à récupérer sur leur Instagram avec leur accord.
+  celles d'un vrai client, avec son accord.

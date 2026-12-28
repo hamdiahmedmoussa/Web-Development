@@ -1,11 +1,11 @@
 /*
   LA MAIN DANS LA SCÈNE : placement, lumières et rayons
-  - À l'accueil, la main est posée dans le décor, à droite du nom, et monte des nuages.
+  - À l'accueil, la main est posée dans le décor, à droite du nom, et monte du bas de l'écran.
   - Quand la section « boîte à outils » arrive, elle quitte le décor et vient se placer
     devant la caméra (à gauche de l'écran), puis compte sur ses doigts pendant le défilement.
     Quand la section s'en va, la main descend hors de l'écran.
   - Environnement : des panneaux de lumière chaude (drei <Lightformer>) pour les reflets de l'or.
-  - Des rayons dorés partent du bout de l'index à l'accueil (5 plans légers), une lueur reste au bout du doigt.
+  - Des rayons dorés partent du bout de l'index à l'accueil (5 plans légers), une fois la main sortie ; une lueur reste au bout du doigt.
 */
 import { Environment, Lightformer } from "@react-three/drei";
 import { useFrame } from "@react-three/fiber";
@@ -14,7 +14,7 @@ import * as THREE from "three";
 import { appareil } from "../../appareil";
 import { defilement } from "../../defilement";
 import { horloge, lisse } from "../horloge";
-import { FIN_INTRO } from "../temps";
+import { MONTEE_MAIN } from "../temps";
 import { Main, bout } from "./Main";
 
 /** Position, taille et orientation de la main (à ajuster ici). */
@@ -92,14 +92,21 @@ function Rayon({ angle, longueur, largeur, couleur, phase }: { angle: number; lo
     return { geometrie: g, materiau: m };
   }, [longueur, largeur, couleur]);
 
+  const plan = useRef<THREE.Mesh>(null);
   useFrame((etat) => {
-    const apparition = appareil.mouvementReduit ? 1 : lisse((horloge.depuisDebut() - FIN_INTRO) / 1.5);
+    // La main sort d'abord du bas ; les rayons sortent ensuite du doigt, en s'allongeant.
+    const finMontee = MONTEE_MAIN.debut + MONTEE_MAIN.duree;
+    const apparition = appareil.mouvementReduit ? 1 : lisse((horloge.depuisDebut() - finMontee) / 1.5);
+    if (plan.current) {
+      plan.current.visible = apparition > 0;
+      plan.current.scale.y = Math.max(apparition, 0.001);
+    }
     // Les rayons s'éteignent quand la main part compter (ils cacheraient le texte).
     const force = apparition * (1 - presenceCompte());
     materiau.uniforms.uForce.value = force * (0.55 + Math.sin(etat.clock.elapsedTime * 0.6 + phase) * 0.12);
   });
 
-  return <mesh geometry={geometrie} material={materiau} rotation-z={angle} />;
+  return <mesh ref={plan} geometry={geometrie} material={materiau} rotation-z={angle} />;
 }
 
 /** Tout ce qui suit le bout de l'index : la lueur et les rayons. */
