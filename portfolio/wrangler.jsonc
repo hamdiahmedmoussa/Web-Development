@@ -6,6 +6,8 @@
 {
   "name": "hamdi-portfolio",
   "compatibility_date": "2026-10-01",
+  // dist/ n'est pas dans le dépôt : Cloudflare doit construire le site avant de l'envoyer.
+  "build": { "command": "npm run build" },
   "assets": {
     "directory": "./dist",
     "not_found_handling": "single-page-application"
