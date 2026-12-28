@@ -490,6 +490,21 @@ main button {
   filter: none;
 }
 
+/* Sans la 3D (voir GardeScene.tsx) : le nom que dessinaient les particules, en simple texte doré. */
+.accueil-nom {
+  position: absolute;
+  inset: 34vh var(--marge) auto;
+  text-align: center;
+  font-size: clamp(64px, 19vw, 240px);
+  font-weight: 800;
+  letter-spacing: 0.025em;
+  line-height: 1;
+  background: var(--or-degrade);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
 .accueil-sous-titre {
   top: 66vh;
   margin: 66vh var(--marge) 0;

@@ -15,6 +15,7 @@ import { Rail } from "./interface/Rail";
 import { Services } from "./interface/Services";
 import { Titre } from "./interface/Titre";
 import { Viseur } from "./interface/Viseur";
+import { GardeScene } from "./scene/GardeScene";
 import { FIN_INTRO } from "./scene/temps";
 
 // La scène 3D (Three.js) est un fichier à part, chargé juste après la page :
@@ -23,7 +24,7 @@ const Scene = lazy(() => import("./scene/Scene").then((m) => ({ default: m.Scene
 
 export default function App() {
   // Retour depuis une page projet (« /#projets ») : on ne refait pas attendre l'intro.
-  const { moi, sections, ui } = useContenu();
+  const { intro, moi, sections, ui } = useContenu();
   const { hash } = useLocation();
   // L'interface (menu, sous-titre) apparaît quand « HAMDI » est formé.
   // Le titre de l'onglet (il change sur les pages projets).
@@ -31,7 +32,13 @@ export default function App() {
     document.title = ui.titrePage;
   }, [ui]);
 
-  const [introFinie, setIntroFinie] = useState(appareil.mouvementReduit || hash !== "");
+  // Pas de 3D possible (ou elle a échoué) : le nom s'affiche en texte et l'interface tout de suite.
+  const [sansScene, setSansScene] = useState(!appareil.webgl);
+  const [introFinie, setIntroFinie] = useState(appareil.mouvementReduit || hash !== "" || sansScene);
+  const surEchecScene = () => {
+    setSansScene(true);
+    setIntroFinie(true);
+  };
 
   useEffect(() => demarrerDefilement(appareil.mouvementReduit), []);
 
@@ -68,10 +75,12 @@ export default function App() {
 
   return (
     <>
-      {chargerScene && (
-        <Suspense fallback={null}>
-          <Scene surPret={() => setScenePrete(true)} />
-        </Suspense>
+      {chargerScene && !sansScene && (
+        <GardeScene surEchec={surEchecScene}>
+          <Suspense fallback={null}>
+            <Scene surPret={() => setScenePrete(true)} />
+          </Suspense>
+        </GardeScene>
       )}
       <Entete visible={introFinie} />
       <Rail visible={introFinie} />
@@ -81,6 +90,11 @@ export default function App() {
         {/* Accueil : le nom en particules est dans la scène 3D, derrière ce bloc. */}
         <section id="accueil" className={`accueil ${introFinie ? "est-visible" : ""}`}>
           <h1 className="sr-only">{ui.h1}</h1>
+          {sansScene && (
+            <div className="accueil-nom" aria-hidden="true">
+              {intro.mot2}
+            </div>
+          )}
           <p className="accueil-sous-titre">
             {moi.sousTitre.map((ligne: string) => (
               <span key={ligne}>{ligne}</span>
