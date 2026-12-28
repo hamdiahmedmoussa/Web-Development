@@ -61,10 +61,10 @@ const textesProjets: Record<string, Pick<fr.Projet, "metier" | "resume" | "point
       "A mock-up for a real bakery: custom fondant cakes are ordered on WhatsApp, following the shop's own rules (8 servings minimum, order the day before).",
     points: ["3D arc of their own cakes", "Servings calculator", "Shops open or closed, on Djibouti time", "WhatsApp message ready to send"],
   },
-  "diva-salon": {
-    metier: "Women-only beauty salon, Bawadi Mall",
+  "salon-loubane": {
+    metier: "Women-only beauty salon (made-up business)",
     resume:
-      "A mock-up for a beauty salon: the client picks a service or a style from the gallery, then asks for an appointment on WhatsApp.",
+      "A concept appointment project: the client picks a service or a style from the gallery, then asks for an appointment on WhatsApp.",
     points: ["Henna pattern drawn on opening", "Book with one tap", "“I want this style” from the gallery", "Morning, afternoon or evening"],
   },
   "allo-pizza": {
@@ -100,16 +100,16 @@ export const details: Record<string, fr.DetailProjet> = {
     ],
     verifie: ["Ordering rules taken from a real WhatsApp conversation with the shop", "Website live on Cloudflare"],
   },
-  "diva-salon": {
-    ...fr.details["diva-salon"],
-    chiffre: { valeur: "1,500", libelle: "Instagram followers, roughly: the audience the site is for" },
+  "salon-loubane": {
+    ...fr.details["salon-loubane"],
+    chiffre: { valeur: "15", libelle: "automated tests on the appointment request and the opening hours" },
     fonctionnalites: [
       { titre: "Henna pattern", detail: "The only animated moment: a pattern that draws itself on opening." },
       { titre: "One-tap booking", detail: "Each service is added to the appointment request." },
       { titre: "“I want this style”", detail: "From the gallery, the client sends the look she likes." },
       { titre: "Time of day", detail: "Morning, afternoon or evening, confirmed by the salon." },
     ],
-    verifie: ["Women only, at Bawadi Mall (the salon's Instagram and Facebook)", "No prices shown until they are confirmed"],
+    verifie: ["Concept project: the salon does not exist, and the site says so"],
   },
   "allo-pizza": {
     ...fr.details["allo-pizza"],
@@ -289,7 +289,6 @@ export const ui: typeof fr.ui = {
     codePublic: "The code is public, in this folder of my GitHub repository:",
     voirCode: "See the code on GitHub",
     ouvrirSite: "Open the live website",
-    pasEnLigne: "Not online yet. The website runs locally with npm run dev, in this folder:",
     sectionsAria: "Project sections",
     navAria: (nom) => `${nom} project navigation`,
     replier: "Collapse the sidebar",

@@ -14,7 +14,7 @@
 ## Apprentissage (`cours/`)
 
 - Hamdi veut comprendre chaque projet en détail, puis le **reconstruire seul** dans `entrainement/` (ignoré par Git).
-- Ordre : Diva Salon (cours 1 écrit) → Han'sCake → drone → bras → portfolio, puis Python (détecteur, labo Modbus).
+- Ordre : Salon Loubane (cours 1 écrit) → Han'sCake → drone → bras → portfolio, puis Python (détecteur, labo Modbus).
 - Format d'un cours : conception, notions React avec renvoi aux fichiers, tableau d'étapes de reconstruction,
   questions avec réponses repliées, variante personnelle.
 
@@ -54,14 +54,13 @@ dossier `hanscake`). Pour publier : fusionner la branche de travail dans `main`.
 
 Prospection : Han'sCake n'a pas acheté, mais **a accepté que Hamdi montre le site comme exemple** (portfolio, prospection) : c'est aussi une publicité pour eux.
 
-## Projet 2 : `diva-salon/` (salon de beauté)
+## Projet 2 : `salon-loubane/` (salon de beauté)
 
-- Faits vérifiés : **réservé aux femmes**, au **Bawadi Mall**, Instagram @divasalondjibouti (~1 500 abonnés), Facebook « Diva Salon ».
+- **Projet concept** : le salon est inventé (renommé le 28/12/2026 à la demande de Hamdi ; vérifié : aucun salon de ce nom trouvé à Djibouti).
 - Identité : prune, henné, or ; titres Gloock ; motif de henné qui se dessine à l'ouverture.
 - Sections : prestations à réserver d'un toucher, réalisations par thème (« Je veux ce style »),
   demande de rendez-vous (jour + matin / après-midi / fin de journée), aperçu WhatsApp, bon à savoir, salon.
-- Manque : **photos** (Hamdi doit envoyer des captures de leur Instagram), liste exacte des prestations,
-  horaires, téléphone. Aucun prix affiché volontairement.
+- Manque : **photos** des réalisations. Aucun prix affiché volontairement.
 
 ## Projet 3 : `portfolio/` (portfolio de Hamdi)
 
@@ -88,7 +87,7 @@ Prospection : Han'sCake n'a pas acheté, mais **a accepté que Hamdi montre le s
 
 ## Projets 4 à 6 : `allo-pizza/`, `la-ligne/`, `maison-corail/`
 
-- Même structure que `diva-salon/` (config.ts, data/, components/, lib/ testé, horaires de Djibouti).
+- Même structure que `salon-loubane/` (config.ts, data/, components/, lib/ testé, horaires de Djibouti).
 - **Allo Pizza** : vrai commerce (seul fait vérifié : la livraison). Carte, prix et horaires = **exemples** affichés comme tels.
   Panier, quartier + repère, commande WhatsApp. À confirmer avant de leur montrer : carte, prix, horaires, téléphone, quartiers livrés.
 - **La Ligne** (barbier) et **Maison Corail** (maison d'hôtes à Tadjourah) : **projets concept**, commerces inventés,
@@ -139,5 +138,5 @@ Prospection : Han'sCake n'a pas acheté, mais **a accepté que Hamdi montre le s
 ## Prochaines étapes
 
 1. Restaurants : vérifier les candidats, choisir le premier, adapter une démo (carte + commande/réservation WhatsApp).
-2. Diva Salon : récupérer les photos, puis préparer l'aperçu et le message.
+2. Salon Loubane : trouver des photos libres pour la galerie.
 3. Offre écrite : `offre/offre.md` (3 formules 35 000 / 60 000 / 100 000 FDJ, 3 abonnements 2 500 / 5 000 / 15 000 FDJ). Reste : version image une page pour WhatsApp.

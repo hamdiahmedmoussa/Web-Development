@@ -7,10 +7,10 @@ import "./Entete.css";
 export function Entete() {
   return (
     <>
-      {config.estUneMaquette && <p className="entete__maquette">Maquette de démonstration, site non officiel.</p>}
+      {config.estUnConcept && <p className="entete__maquette">Projet concept : salon fictif, créé pour montrer une prise de rendez-vous.</p>}
       <BarreVerre>
         <a className="entete__logo" href="#haut">
-          Diva <span>Salon</span>
+          Salon <span>Loubane</span>
         </a>
         <a href="#salon" className="entete__statut">
           <Statut compact />

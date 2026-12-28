@@ -1,15 +1,14 @@
 /*
-  Bon à savoir. Seule la première réponse est vérifiée (bio du salon).
-  Les autres sont des EXEMPLES À CONFIRMER.
+  Bon à savoir : des réponses d'exemple (le salon est inventé).
 */
 export const faq = [
   {
     question: "Le salon est-il réservé aux femmes ?",
-    reponse: "Oui, Diva Salon accueille uniquement les femmes. Vous êtes entre vous, en toute tranquillité.",
+    reponse: "Oui, le Salon Loubane accueille uniquement les femmes. Vous êtes entre vous, en toute tranquillité.",
   },
   {
     question: "Où se trouve le salon ?",
-    reponse: "Au Bawadi Mall, à Djibouti. Le bouton « Y aller » en bas de page ouvre l'itinéraire.",
+    reponse: "À Djibouti-ville. Nous vous envoyons l'itinéraire sur WhatsApp quand nous confirmons votre rendez-vous.",
   },
   {
     question: "Faut-il réserver ?",

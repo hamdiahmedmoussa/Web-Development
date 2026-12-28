@@ -11,7 +11,7 @@ export function PiedDePage() {
     <footer id="salon" className="pied">
       <div className="conteneur">
         <p className="pied__logo">
-          Diva <span>Salon</span>
+          Salon <span>Loubane</span>
         </p>
 
         <div className="pied__grille">
@@ -24,10 +24,12 @@ export function PiedDePage() {
                 <li key={l}>{l}</li>
               ))}
             </ul>
-            <a className="pied__maps" href={lienMaps(s.recherche)} target="_blank" rel="noopener noreferrer">
-              <IconeItineraire />
-              Y aller
-            </a>
+            {s.recherche && (
+              <a className="pied__maps" href={lienMaps(s.recherche)} target="_blank" rel="noopener noreferrer">
+                <IconeItineraire />
+                Y aller
+              </a>
+            )}
           </div>
 
           <div>
@@ -71,10 +73,10 @@ export function PiedDePage() {
           </div>
         </div>
 
-        {config.estUneMaquette && (
+        {config.estUnConcept && (
           <p className="pied__mention">
-            Maquette de démonstration, site non officiel. Réalisée par Hamdi pour présenter une idée de site à Diva Salon.
-            Prestations, horaires et photos sont à confirmer avec le salon.
+            Projet concept réalisé par Hamdi : le salon, ses prestations et ses horaires sont inventés.
+            Les demandes envoyées depuis ce site arrivent chez Hamdi.
           </p>
         )}
       </div>

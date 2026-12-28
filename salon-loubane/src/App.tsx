@@ -8,7 +8,7 @@ import { Prestations } from "./components/Prestations/Prestations";
 import { Reservation } from "./components/Reservation/Reservation";
 import { ReservationProvider } from "./context/ReservationContext";
 
-/** Le site Diva Salon : ouverture, prestations, réalisations, bon à savoir, salon et contacts. */
+/** Le site Salon Loubane : ouverture, prestations, réalisations, bon à savoir, salon et contacts. */
 export default function App() {
   return (
     <ReservationProvider>

@@ -33,10 +33,11 @@ export function PageProjet() {
             { id: "stack", libelle: t.stack, icone: "stack" },
             { id: "resultats", libelle: t.verifie, icone: "resultats" },
             { id: "code", libelle: t.code, icone: "code" },
-            { id: "demo", libelle: t.demo, icone: "demo" },
+            // « Démo » seulement si le site est en ligne : pas de phrase d'excuse à la place.
+            ...(projet?.lien ? [{ id: "demo", libelle: t.demo, icone: "demo" } as Element] : []),
           ]
         : [],
-    [detail, t],
+    [detail, projet, t],
   );
 
   useEffect(() => {
@@ -138,14 +139,12 @@ export function PageProjet() {
           <a className="bouton-or" href={`${DEPOT}/${detail.dossier}`} target="_blank" rel="noopener noreferrer">{t.voirCode}</a>
         </section>
 
-        <section id="demo" data-section>
-          <h2>{t.demo}</h2>
-          {projet.lien ? (
+        {projet.lien && (
+          <section id="demo" data-section>
+            <h2>{t.demo}</h2>
             <a className="bouton-or" href={projet.lien} target="_blank" rel="noopener noreferrer">{t.ouvrirSite}</a>
-          ) : (
-            <p>{t.pasEnLigne} <code>{detail.dossier}/</code></p>
-          )}
-        </section>
+          </section>
+        )}
       </main>
     </div>
   );

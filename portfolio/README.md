@@ -43,6 +43,6 @@ npm run build
 - [x] Étape 1 : scène (étoiles, brume, poussière), défilement fluide, menu, barre de progression, viseur
 - [x] Étape 2 : intro « PORTFOLIO » → « HAMDI » en particules
 - [ ] Étape 3 : accueil (photo dans la fumée) et portail du manifeste
-- [x] Étape 4 : projets (panneaux de verre sous projecteur) : Han'sCake, Diva Salon, Allo Pizza, La Ligne, Maison Corail.
+- [x] Étape 4 : projets (panneaux de verre sous projecteur) : Han'sCake, Salon Loubane, Allo Pizza, La Ligne, Maison Corail.
   Textes dans `projets` de `src/data.ts`, captures WebP dans `public/projets/`. Remplir `lien` quand un site est en ligne.
 - [ ] Étapes 5 à 8 : compétences, parcours, certifications ou apprentissages, contact, mise en ligne

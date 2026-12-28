@@ -75,7 +75,7 @@ Une modification non utilisée ne se reporte pas au mois suivant.
 
 - **Essentiel** : petits commerces qui veulent juste exister sur Google (boutiques, garages, épiceries).
   C'est la porte d'entrée : facile à accepter, et on monte ensuite vers Commandes.
-- **Commandes** : la formule à **mettre en avant**. C'est celle de la démo Han'sCake et Diva Salon.
+- **Commandes** : la formule à **mettre en avant**. C'est celle de la démo Han'sCake et Salon Loubane.
   Pâtisseries, salons, traiteurs, restaurants : tous ceux qui prennent des commandes ou des rendez-vous.
 - **Signature** : commerces bien installés, plusieurs boutiques, clientèle expatriée ou touristique.
 

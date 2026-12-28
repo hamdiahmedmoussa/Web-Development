@@ -106,14 +106,14 @@ export const projets: Projet[] = [
     lien: "https://web-development.hamdiahmedmoussa.workers.dev",
   },
   {
-    id: "diva-salon",
-    nom: "Diva Salon",
-    nature: "vrai commerce",
-    metier: "Salon de beauté réservé aux femmes, Bawadi Mall",
+    id: "salon-loubane",
+    nom: "Salon Loubane",
+    nature: "concept",
+    metier: "Salon de beauté réservé aux femmes (salon inventé)",
     resume:
-      "Maquette pour un salon de beauté : la cliente choisit une prestation ou un style vu dans les réalisations, puis demande un rendez-vous sur WhatsApp.",
+      "Projet concept de rendez-vous : la cliente choisit une prestation ou un style vu dans les réalisations, puis demande un rendez-vous sur WhatsApp.",
     points: ["Motif de henné qui se dessine à l'ouverture", "Réservation d'un toucher", "« Je veux ce style » depuis la galerie", "Matin, après-midi ou fin de journée"],
-    image: "/projets/diva-salon.webp",
+    image: "/projets/salon-loubane.webp",
     lien: "",
   },
   {
@@ -179,10 +179,10 @@ export const details: Record<string, DetailProjet> = {
     stack: ["React", "Vite", "TypeScript", "Motion", "CSS simple", "Cloudflare Workers"],
     verifie: ["Règles de commande tirées d'une vraie conversation WhatsApp avec la boutique", "Site en ligne sur Cloudflare"],
   },
-  "diva-salon": {
+  "salon-loubane": {
     barre: true,
-    dossier: "diva-salon",
-    chiffre: { valeur: "1 500", libelle: "abonnées Instagram environ, la clientèle visée par le site" },
+    dossier: "salon-loubane",
+    chiffre: { valeur: "15", libelle: "tests automatiques sur la demande de rendez-vous et les horaires" },
     fonctionnalites: [
       { titre: "Motif de henné", detail: "Le seul moment animé : un motif qui se dessine à l'ouverture." },
       { titre: "Réservation d'un toucher", detail: "Chaque prestation s'ajoute à la demande de rendez-vous." },
@@ -190,7 +190,7 @@ export const details: Record<string, DetailProjet> = {
       { titre: "Moment de la journée", detail: "Matin, après-midi ou fin de journée, confirmé par le salon." },
     ],
     stack: ["React", "Vite", "TypeScript", "Motion", "CSS simple", "Vitest"],
-    verifie: ["Réservé aux femmes, au Bawadi Mall (Instagram et Facebook du salon)", "Aucun prix affiché tant qu'il n'est pas confirmé"],
+    verifie: ["Projet concept : le salon n'existe pas, c'est écrit sur le site"],
   },
   "allo-pizza": {
     barre: true,
@@ -419,7 +419,6 @@ export const ui = {
     codePublic: "Le code est public, dans ce dossier de mon dépôt GitHub :",
     voirCode: "Voir le code sur GitHub",
     ouvrirSite: "Ouvrir le site en ligne",
-    pasEnLigne: "Pas encore en ligne. Le site tourne en local avec npm run dev, dans ce dossier :",
     sectionsAria: "Sections du projet",
     navAria: (nom: string) => `Navigation du projet ${nom}`,
     replier: "Replier la barre",

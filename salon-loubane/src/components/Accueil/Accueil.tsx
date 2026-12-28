@@ -2,13 +2,13 @@ import { config } from "../../config";
 import { Henne } from "./Henne";
 import "./Accueil.css";
 
-/** Premier écran : la promesse du salon (entre femmes, au Bawadi Mall) et le motif de henné. */
+/** Premier écran : la promesse du salon (entre femmes) et le motif de henné. */
 export function Accueil() {
   return (
     <section id="haut" className="accueil" aria-labelledby="titre-accueil">
       <div className="conteneur accueil__grille">
         <div>
-          <p className="accueil__promesse">{config.promesse}, au Bawadi Mall</p>
+          <p className="accueil__promesse">{config.promesse}, à Djibouti-ville</p>
           <h1 id="titre-accueil" className="accueil__titre">
             Un moment rien que pour vous
           </h1>
